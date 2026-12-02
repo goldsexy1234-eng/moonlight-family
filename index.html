@@ -11,8 +11,24 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&display=swap">
   <link rel="stylesheet" href="style.css">
+  <script>
+    // 인트로: 이 창에서 처음 들어올 때만 보여 준다 (화면이 깜빡이지 않게 먼저 표시해 둔다)
+    try { if (!sessionStorage.getItem('introSeen')) document.documentElement.classList.add('show-intro'); } catch (e) {}
+  </script>
 </head>
 <body>
+
+  <!-- 인트로 (5초, 소리 있음). 끝나면 사라지고 홈페이지가 보인다. 만드는 법: intro-src/make_intro.ps1 -->
+  <div class="intro" id="intro" aria-label="달빛 가문 인트로">
+    <video id="intro-video" src="videos/intro.mp4" poster="videos/intro.jpg" playsinline preload="auto"></video>
+    <div class="intro-gate" id="intro-gate" hidden>
+      <img src="images/emblem.png" alt="" width="160" height="160">
+      <p class="intro-gate-title">달빛 가문</p>
+      <button type="button" class="intro-enter" id="intro-enter">입장하기</button>
+      <p class="intro-gate-note">소리가 함께 나옵니다</p>
+    </div>
+    <button type="button" class="intro-skip" id="intro-skip">건너뛰기</button>
+  </div>
 
   <header class="topbar">
     <div class="wrap topbar-inner">
@@ -232,6 +248,44 @@
   </footer>
 
   <script>
+    // 인트로 재생
+    (function () {
+      var root = document.documentElement;
+      if (!root.classList.contains('show-intro')) return;
+      var intro = document.getElementById('intro');
+      var video = document.getElementById('intro-video');
+      var gate = document.getElementById('intro-gate');
+      var done = false;
+
+      function finish() {
+        if (done) return;
+        done = true;
+        try { sessionStorage.setItem('introSeen', '1'); } catch (e) {}
+        video.pause();
+        intro.classList.add('intro-out');
+        setTimeout(function () { root.classList.remove('show-intro'); intro.remove(); }, 800);
+      }
+
+      function start(withSound) {
+        video.muted = !withSound;
+        video.currentTime = 0;
+        return video.play().then(function () {
+          gate.hidden = true;
+          setTimeout(finish, 6500); // 영상이 멈춰도 6.5초 뒤에는 들어간다
+        });
+      }
+
+      video.addEventListener('ended', finish);
+      video.addEventListener('error', finish);
+      document.getElementById('intro-skip').addEventListener('click', finish);
+      document.getElementById('intro-enter').addEventListener('click', function () {
+        start(true).catch(function () { start(false).catch(finish); });
+      });
+
+      // 소리와 함께 바로 재생을 시도하고, 브라우저가 막으면 입장 버튼을 보여 준다
+      start(true).catch(function () { gate.hidden = false; });
+    })();
+
     // 가입 신청 양식 복사 버튼
     document.querySelectorAll('.copy-btn').forEach(function (btn) {
       btn.addEventListener('click', function () {

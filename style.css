@@ -292,6 +292,74 @@ a { color: var(--accent); }
   #about .wrap, #join .wrap { max-width: 760px; }
 }
 
+/* ── 인트로 ─────────────────────────────────────────────── */
+.intro { display: none; }
+.show-intro body { overflow: hidden; }
+.show-intro .intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0e1332;
+  transition: opacity .8s ease;
+}
+.intro.intro-out { opacity: 0; pointer-events: none; }
+.intro video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #0e1332;
+}
+.intro-gate {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: #0e1332;
+  color: #f3ead2;
+  text-align: center;
+}
+.intro-gate[hidden] { display: none; }
+.intro-gate img { width: 132px; height: auto; }
+.intro-gate-title {
+  margin: 0;
+  font-family: var(--heading-font);
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: .06em;
+}
+.intro-enter {
+  margin-top: 12px;
+  padding: 12px 36px;
+  font: inherit;
+  font-weight: 600;
+  letter-spacing: .1em;
+  color: #0e1332;
+  background: #c9a24a;
+  border: 0;
+  border-radius: 2px;
+  cursor: pointer;
+}
+.intro-gate-note { margin: 0; font-size: 13px; color: #a7a6b4; }
+.intro-skip {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 13px;
+  color: #c8c6d4;
+  background: transparent;
+  border: 1px solid #3a4170;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
 /* ── 시안 A "양피지 기사단" ─────────────────────────────── */
 
 .brand { font-family: var(--heading-font); letter-spacing: .02em; }

@@ -683,6 +683,14 @@ a { color: var(--accent); }
 .board-post-title { margin: 0 0 6px; font-size: 21px; }
 .board-post-meta { margin: 0 0 14px; }
 .board-post-body { white-space: pre-wrap; word-break: break-word; line-height: 1.75; }
+.board-admin { display: flex; align-items: center; gap: 6px; margin: 10px 0 0; justify-content: flex-end; }
+.board-admin-label { font-size: 13px; color: var(--muted); margin-right: 4px; }
+.board-admin-btn {
+  font: inherit; font-size: 14px; padding: 6px 16px; cursor: pointer;
+  background: var(--bg-alt); color: var(--text); border: 1px solid var(--line); border-radius: var(--radius);
+}
+.board-admin-btn:hover { border-color: var(--gold); }
+.board-admin-del { color: #8a2b1f; }
 .board-cmt-title { margin: 20px 0 8px; font-size: 16px; }
 .board-gh { margin: 10px 0 0; text-align: right; }
 

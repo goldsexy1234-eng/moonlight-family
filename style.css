@@ -508,6 +508,104 @@ a { color: var(--accent); }
 .panels .section h2 { margin-bottom: 24px; }
 .panels .card { background: var(--bg); }
 
+/* 넘겨 보는 목차 (가운데 카드가 크게, 옆 카드는 비스듬히 뒤로) */
+.cover {
+  padding: 20px 0 8px;
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+}
+.cover-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0 20px;
+}
+.cover-title {
+  margin: 0;
+  font-family: var(--heading-font);
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--accent);
+}
+.cover-title::after { display: none; }
+.cover-count { margin: 0; font-size: 14px; color: var(--muted); letter-spacing: .05em; }
+.cover-stage {
+  position: relative;
+  height: 46vw;
+  max-height: 230px;
+  margin-top: 14px;
+  perspective: 1100px;
+}
+.cover-track {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+.cover-card {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 64%;
+  margin-left: -32%;
+  aspect-ratio: 8 / 5;
+  max-height: 100%;
+  border: 1px solid #8a7444;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #1b1a17;
+  box-shadow: 0 10px 22px rgba(43, 36, 25, .28);
+  cursor: pointer;
+  transition: transform .5s ease, opacity .5s ease, filter .5s ease;
+  filter: brightness(.72);
+}
+.cover.no-anim .cover-card { transition: none; }
+.cover-card.is-center { filter: none; border-color: var(--gold); cursor: zoom-in; }
+.cover-card img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cover-card span {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  padding: 5px 12px;
+  font-family: var(--heading-font);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent-text);
+  background: rgba(20, 26, 60, .82);
+  border-top-right-radius: var(--radius);
+}
+.cover-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-top: -22px;
+  padding: 0;
+  color: var(--accent-text);
+  background: var(--accent);
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(43, 36, 25, .3);
+}
+.cover-arrow:hover { background: #1a2350; }
+.cover-prev { left: 8px; }
+.cover-next { right: 8px; }
+.cover-caption { padding: 14px 20px 10px; text-align: center; }
+.cover-name {
+  margin: 0;
+  font-family: var(--heading-font);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--accent);
+}
+.cover-desc { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
+
 /* 넓은 화면: 왼쪽 세로 목차 + 오른쪽 위아래 두 칸, 화면 한 장 안에 담는다 */
 @media (min-width: 900px) {
   .layout {
@@ -566,4 +664,12 @@ a { color: var(--accent); }
   .panels .hero-emblem { width: 120px; margin: 0 auto 16px; }
   .panels .hero h1 { font-size: 44px; }
   .panels .cards { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+
+  .cover { padding-top: 24px; }
+  .cover-head { padding: 0 32px; }
+  .cover-stage { height: 300px; max-height: none; }
+  .cover-card { width: 44%; margin-left: -22%; }
+  .cover-prev { left: 24px; }
+  .cover-next { right: 24px; }
+  .cover-arrow { width: 52px; height: 52px; margin-top: -26px; }
 }

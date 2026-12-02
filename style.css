@@ -628,6 +628,30 @@ a { color: var(--accent); }
   border-color: var(--accent);
   font-weight: 700;
 }
+/* 세부 목차: 분류 탭 아래 작은 글자 줄 */
+.board-subs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 2px;
+  margin: 10px 0 0;
+}
+.board-sub {
+  font: inherit;
+  font-size: 14px;
+  padding: 5px 12px;
+  background: transparent;
+  color: var(--muted);
+  border: 0;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+}
+.board-sub + .board-sub { border-left: 1px solid var(--line); }
+.board-sub:hover { color: var(--text); }
+.board-sub.is-on {
+  color: var(--accent);
+  font-weight: 700;
+  border-bottom-color: var(--gold);
+}
 .board-desc { margin: 10px 0 0; }
 .board-box {
   margin: 12px 0 12px;

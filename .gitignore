@@ -1,0 +1,8 @@
+# 홈페이지에 쓰는 파일만 GitHub에 올린다. 나머지(결정사항.md, themes/ 시안 등)는 올리지 않는다.
+/*
+!/.gitignore
+!/.nojekyll
+!/index.html
+!/style.css
+!/images/
+!/videos/

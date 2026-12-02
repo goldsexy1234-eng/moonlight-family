@@ -942,6 +942,25 @@
           if (Date.now() > until) document.removeEventListener('visibilitychange', onVis);
         });
       }
+      // 게시판을 열어 둔 채로 있어도 새 글이 보이게: 1분마다, 그리고 이 창으로 돌아올 때마다 목록을 조용히 다시 읽는다.
+      // 글 목록 화면일 때만 한다 (글을 읽거나 쓰는 중에는 화면을 바꾸지 않는다).
+      var lastQuiet = 0;
+      function quietRefresh() {
+        if (!started || view !== 'list' || document.hidden || location.hash !== '#board') return;
+        if (Date.now() - lastQuiet < 20000) return;
+        lastQuiet = Date.now();
+        getPosts().then(function (list) {
+          var next = applyPending(list);
+          var sig = function (a) { return (a || []).map(function (p) { return p.n + ':' + p.comments + ':' + p.title; }).join('|'); };
+          if (sig(next) === sig(posts)) return;
+          posts = next;
+          if (view === 'list') draw();
+        });
+      }
+      setInterval(quietRefresh, 60000);
+      document.addEventListener('visibilitychange', quietRefresh);
+      window.addEventListener('focus', quietRefresh);
+
       // 게시판 칸을 처음 열 때 불러온다
       function start() {
         if (started || location.hash !== '#board') return;

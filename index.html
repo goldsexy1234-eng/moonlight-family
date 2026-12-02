@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="ko">
 <head>
   <meta charset="utf-8">
@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&display=swap">
   <!-- ?v= 버전: style.css를 고칠 때마다 숫자를 바꿔야 브라우저가 예전 파일을 쓰지 않는다 (GitHub Pages는 10분 동안 기억함) -->
-  <link rel="stylesheet" href="style.css?v=20261203i">
+  <link rel="stylesheet" href="style.css?v=20261203k">
   <script>
     // 인트로: 이 창에서 처음 들어올 때만 보여 준다 (화면이 깜빡이지 않게 먼저 표시해 둔다)
     try { if (!sessionStorage.getItem('introSeen')) document.documentElement.classList.add('show-intro'); } catch (e) {}
@@ -199,7 +199,8 @@
         <h2>공지·일정</h2>
 
         <h3>최근 공지</h3>
-        <ul class="notices">
+        <!-- 아래 내용은 notice.json을 읽어서 다시 그린다. 여기 적힌 것은 파일을 못 읽을 때 보이는 예비본이다 -->
+        <ul class="notices" id="nt-notices">
           <li>
             <time datetime="2026-12-02">12.02</time>
             <span>달빛 가문 홈페이지를 열 준비를 하고 있습니다.</span>
@@ -216,7 +217,7 @@
 
         <h3>방송 시간</h3>
         <table class="schedule">
-          <tbody>
+          <tbody id="nt-hours">
             <tr><td>평일</td><td colspan="2">저녁 8시 이후, 일주일에 3일쯤</td></tr>
             <tr><td>주말</td><td colspan="2">매주 (특별한 일이 없으면)</td></tr>
           </tbody>
@@ -224,7 +225,7 @@
 
         <h3>이번 주 방송 주제</h3>
         <table class="schedule">
-          <tbody>
+          <tbody id="nt-topics">
             <tr><td>12.03 목</td><td colspan="2">목소리로만 하는 레벨업 도전</td></tr>
             <tr><td>12.04 금</td><td colspan="2">AI 기사왕 지휘 일지</td></tr>
             <tr><td>12.05 토</td><td colspan="2">4티어 해골 지하묘지 도전</td></tr>
@@ -232,7 +233,45 @@
             <tr><td>12.07 월</td><td colspan="2">'하는' 게임에서 '지휘하는' 게임으로</td></tr>
           </tbody>
         </table>
-        <p class="muted small">방송하는 날은 그 주 사정에 따라 바뀔 수 있습니다. 가문 사냥·보스 일정이 생기면 여기에 함께 적습니다.</p>
+        <p class="muted small" id="nt-note">방송하는 날은 그 주 사정에 따라 바뀔 수 있습니다. 가문 사냥·보스 일정이 생기면 여기에 함께 적습니다.</p>
+
+        <!-- 공지 수정 (가주 전용): 저장하면 GitHub 저장소의 notice.json을 고친다. 관리자 열쇠(GitHub 토큰)는 가주 컴퓨터 브라우저에만 저장된다 -->
+        <div class="nt-admin">
+          <button type="button" class="nt-edit-btn" id="nt-edit-btn">공지·일정 수정 (가주 전용)</button>
+        </div>
+        <div class="nt-editor" id="nt-editor" hidden>
+          <h3>공지·일정 수정</h3>
+          <div class="nt-group" data-key="notices">
+            <h4>최근 공지 <span class="muted small">(위에 있을수록 먼저 보입니다)</span></h4>
+            <div class="nt-rows"></div>
+            <button type="button" class="nt-add">+ 공지 더하기</button>
+          </div>
+          <div class="nt-group" data-key="hours">
+            <h4>방송 시간</h4>
+            <div class="nt-rows"></div>
+            <button type="button" class="nt-add">+ 줄 더하기</button>
+          </div>
+          <div class="nt-group" data-key="topics">
+            <h4>이번 주 방송 주제</h4>
+            <div class="nt-rows"></div>
+            <button type="button" class="nt-add">+ 줄 더하기</button>
+          </div>
+          <h4>아래 안내 글</h4>
+          <textarea id="nt-note-input" rows="2"></textarea>
+
+          <div class="nt-key" id="nt-key-box" hidden>
+            <h4>관리자 열쇠</h4>
+            <p class="small">저장하려면 GitHub에서 만든 관리자 열쇠(토큰)가 한 번 필요합니다. 넣어 두면 이 컴퓨터 브라우저에만 기억되고, 다음부터는 묻지 않습니다.</p>
+            <input type="password" id="nt-key-input" autocomplete="off" placeholder="github_pat_ 로 시작하는 열쇠">
+          </div>
+
+          <div class="nt-actions">
+            <button type="button" class="btn" id="nt-save">저장</button>
+            <button type="button" class="nt-cancel" id="nt-cancel">취소</button>
+            <button type="button" class="nt-forget" id="nt-forget" hidden>이 컴퓨터에서 열쇠 지우기</button>
+          </div>
+          <p class="small" id="nt-msg" role="status"></p>
+        </div>
       </div>
     </section>
 
@@ -581,6 +620,161 @@
       var origShow = window.tocShow;
       window.tocShow = function () { origShow(); load(); };
       load();
+    })();
+
+    // 공지·일정: notice.json을 읽어서 그리고, 가주는 홈페이지에서 바로 고쳐 저장한다 (GitHub API로 notice.json을 고친다)
+    (function () {
+      var REPO = 'goldsexy1234-eng/moonlight-family';
+      var FILE = 'notice.json';
+      var KEY_NAME = 'moonlightNoticeKey';   // 관리자 열쇠: 이 브라우저에만 저장
+      var SAVED_NAME = 'moonlightNoticeSaved';
+      var data = null;
+      var $ = function (id) { return document.getElementById(id); };
+
+      function el(tag, cls, text) {
+        var e = document.createElement(tag);
+        if (cls) e.className = cls;
+        if (text != null) e.textContent = text;   // 글은 늘 textContent로 넣는다 (HTML로 해석하지 않음)
+        return e;
+      }
+      function shortDate(d) {
+        var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || '');
+        return m ? m[2] + '.' + m[3] : (d || '');
+      }
+      function render() {
+        var ul = $('nt-notices'); ul.textContent = '';
+        (data.notices || []).forEach(function (n) {
+          var li = el('li'); var t = el('time', null, shortDate(n.date));
+          if (n.date) t.setAttribute('datetime', n.date);
+          li.appendChild(t); li.appendChild(el('span', null, n.text)); ul.appendChild(li);
+        });
+        [['nt-hours', 'hours'], ['nt-topics', 'topics']].forEach(function (p) {
+          var tb = $(p[0]); tb.textContent = '';
+          (data[p[1]] || []).forEach(function (r) {
+            var tr = el('tr'); tr.appendChild(el('td', null, r.label));
+            var td = el('td', null, r.text); td.colSpan = 2; tr.appendChild(td); tb.appendChild(tr);
+          });
+        });
+        $('nt-note').textContent = data.note || '';
+      }
+
+      // 저장 직후에는 GitHub Pages에 반영되기까지 1~2분 걸리므로, 방금 저장한 내용을 잠깐 먼저 보여 준다
+      fetch(FILE + '?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+        data = d;
+        try {
+          var s = JSON.parse(localStorage.getItem(SAVED_NAME) || 'null');
+          if (s && Date.now() - s.at < 5 * 60 * 1000) data = s.data;
+        } catch (e) {}
+        render();
+      }).catch(function () { /* 못 읽으면 HTML에 적힌 예비본을 그대로 둔다 */ });
+
+      // ---- 수정 화면 ----
+      var ed = $('nt-editor');
+      function row(key, item) {
+        var r = el('div', 'nt-row');
+        if (key === 'notices') {
+          var d = el('input'); d.type = 'date'; d.value = item.date || ''; d.className = 'nt-a';
+          r.appendChild(d);
+        } else {
+          var a = el('input'); a.type = 'text'; a.value = item.label || ''; a.className = 'nt-a';
+          a.placeholder = key === 'hours' ? '예: 평일' : '예: 12.08 월'; r.appendChild(a);
+        }
+        var b = el('input'); b.type = 'text'; b.value = item.text || ''; b.className = 'nt-b';
+        b.placeholder = '내용'; r.appendChild(b);
+        var up = el('button', 'nt-mini', '위로'); up.type = 'button'; up.title = '한 칸 위로';
+        up.onclick = function () { if (r.previousElementSibling) r.parentNode.insertBefore(r, r.previousElementSibling); };
+        var del = el('button', 'nt-mini nt-del', '지우기'); del.type = 'button';
+        del.onclick = function () { r.remove(); };
+        r.appendChild(up); r.appendChild(del);
+        return r;
+      }
+      function openEditor() {
+        if (!data) { data = { notices: [], hours: [], topics: [], note: $('nt-note').textContent }; }
+        ed.querySelectorAll('.nt-group').forEach(function (g) {
+          var key = g.getAttribute('data-key'); var box = g.querySelector('.nt-rows'); box.textContent = '';
+          (data[key] || []).forEach(function (it) { box.appendChild(row(key, it)); });
+          g.querySelector('.nt-add').onclick = function () {
+            var it = key === 'notices' ? { date: new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10) } : {};
+            var nr = row(key, it);
+            if (key === 'notices') box.insertBefore(nr, box.firstChild); else box.appendChild(nr);
+            nr.querySelector('.nt-b').focus();
+          };
+        });
+        $('nt-note-input').value = data.note || '';
+        var hasKey = !!localStorage.getItem(KEY_NAME);
+        $('nt-key-box').hidden = hasKey; $('nt-forget').hidden = !hasKey;
+        $('nt-msg').textContent = '';
+        ed.hidden = false; $('nt-edit-btn').hidden = true;
+        ed.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      function closeEditor() { ed.hidden = true; $('nt-edit-btn').hidden = false; }
+      function collect() {
+        var out = { notices: [], hours: [], topics: [], note: $('nt-note-input').value.trim() };
+        ed.querySelectorAll('.nt-group').forEach(function (g) {
+          var key = g.getAttribute('data-key');
+          g.querySelectorAll('.nt-row').forEach(function (r) {
+            var a = r.querySelector('.nt-a').value.trim(), b = r.querySelector('.nt-b').value.trim();
+            if (!b) return;   // 내용이 빈 줄은 버린다
+            out[key].push(key === 'notices' ? { date: a, text: b } : { label: a, text: b });
+          });
+        });
+        return out;
+      }
+      function b64(str) {
+        var bytes = new TextEncoder().encode(str), bin = '';
+        bytes.forEach(function (x) { bin += String.fromCharCode(x); });
+        return btoa(bin);
+      }
+      function api(key, method, body) {
+        return fetch('https://api.github.com/repos/' + REPO + '/contents/' + FILE, {
+          method: method,
+          headers: { 'Authorization': 'Bearer ' + key, 'Accept': 'application/vnd.github+json' },
+          body: body ? JSON.stringify(body) : undefined,
+          cache: 'no-store'
+        });
+      }
+      function save() {
+        var msg = $('nt-msg');
+        var key = localStorage.getItem(KEY_NAME) || $('nt-key-input').value.trim();
+        if (!key) { $('nt-key-box').hidden = false; msg.textContent = '관리자 열쇠를 넣어 주세요.'; $('nt-key-input').focus(); return; }
+        var next = collect();
+        var text = JSON.stringify(next, null, 2) + '\n';
+        msg.textContent = '저장하는 중입니다...';
+        $('nt-save').disabled = true;
+        api(key, 'GET').then(function (r) {
+          if (!r.ok) throw r.status;
+          return r.json();
+        }).then(function (cur) {
+          return api(key, 'PUT', { message: '공지·일정 수정 (홈페이지에서)', content: b64(text), sha: cur.sha, branch: 'main' });
+        }).then(function (r) {
+          if (!r.ok) throw r.status;
+          localStorage.setItem(KEY_NAME, key);
+          localStorage.setItem(SAVED_NAME, JSON.stringify({ at: Date.now(), data: next }));
+          data = next; render(); closeEditor();
+          $('nt-key-input').value = '';
+          msg.textContent = '';
+          var done = $('nt-done') || el('p', 'small nt-done');
+          done.id = 'nt-done';
+          done.textContent = '저장했습니다. 다른 사람 화면에는 1~2분 뒤에 바뀝니다.';
+          $('nt-edit-btn').parentNode.appendChild(done);
+        }).catch(function (code) {
+          if (code === 401 || code === 403 || code === 404) {
+            localStorage.removeItem(KEY_NAME);
+            $('nt-key-box').hidden = false; $('nt-forget').hidden = true;
+            msg.textContent = '열쇠가 맞지 않거나 이 저장소를 고칠 권한이 없습니다. 열쇠를 다시 넣어 주세요.';
+          } else {
+            msg.textContent = '저장하지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.';
+          }
+        }).then(function () { $('nt-save').disabled = false; });
+      }
+      $('nt-edit-btn').addEventListener('click', openEditor);
+      $('nt-cancel').addEventListener('click', closeEditor);
+      $('nt-save').addEventListener('click', save);
+      $('nt-forget').addEventListener('click', function () {
+        localStorage.removeItem(KEY_NAME);
+        $('nt-forget').hidden = true; $('nt-key-box').hidden = false;
+        $('nt-msg').textContent = '이 컴퓨터에서 열쇠를 지웠습니다.';
+      });
     })();
 
     // 가입 신청 양식 복사 버튼

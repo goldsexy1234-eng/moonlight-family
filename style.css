@@ -221,6 +221,40 @@ a { color: var(--accent); }
 }
 .copy-btn { font: inherit; font-size: 14px; padding: 8px 16px; cursor: pointer; }
 
+/* 공지·일정 수정 (가주 전용) */
+.nt-admin { margin-top: 20px; text-align: right; }
+.nt-edit-btn, .nt-add, .nt-cancel, .nt-forget, .nt-mini {
+  font: inherit; font-size: 14px; cursor: pointer;
+  padding: 7px 12px; background: var(--bg-alt); color: var(--text);
+  border: 1px solid var(--line); border-radius: var(--radius);
+}
+.nt-edit-btn:hover, .nt-add:hover, .nt-mini:hover { border-color: var(--gold); }
+.nt-done { color: var(--accent); text-align: right; margin: 8px 0 0; }
+.nt-editor {
+  margin-top: 20px; padding: 16px;
+  background: #fffdf7; border: 1px solid var(--line); border-top: 3px solid var(--accent);
+}
+.nt-editor h3 { margin-top: 0; }
+.nt-editor h4 { margin: 18px 0 8px; font-size: 15px; }
+.nt-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.nt-row input, .nt-editor textarea, .nt-key input {
+  font: inherit; font-size: 15px; padding: 7px 9px;
+  border: 1px solid var(--line); border-radius: var(--radius); background: #fff; color: var(--text);
+}
+.nt-row .nt-a { width: 112px; flex: none; }
+.nt-row input[type="date"].nt-a { width: 150px; }
+.nt-row .nt-b { flex: 1 1 140px; min-width: 0; }
+.nt-mini { padding: 6px 10px; font-size: 13px; }
+.nt-del { color: #8a2b1f; }
+.nt-editor textarea { width: 100%; box-sizing: border-box; resize: vertical; }
+.nt-key { margin-top: 16px; padding: 12px; background: var(--bg); border: 1px dashed var(--gold); }
+.nt-key input { width: 100%; box-sizing: border-box; }
+.nt-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; align-items: center; }
+.nt-actions .btn { font: inherit; font-weight: 600; cursor: pointer; padding: 9px 26px; }
+.nt-actions .btn:disabled { opacity: .55; cursor: wait; }
+.nt-forget { margin-left: auto; font-size: 13px; color: var(--muted); }
+#nt-msg { margin: 10px 0 0; color: #8a2b1f; }
+
 /* 5. 방송 */
 .stream-links {
   display: flex;

@@ -552,10 +552,9 @@ a { color: var(--accent); }
   position: absolute;
   left: 50%;
   top: 0;
-  width: 80%;
-  margin-left: -40%;
+  height: 100%;          /* 카드 크기는 목차 높이에 맞춘다 (가로는 8:5 비율로 따라감) */
   aspect-ratio: 8 / 5;
-  max-height: 100%;
+  max-width: 84%;
   border: 1px solid #8a7444;
   border-radius: var(--radius);
   overflow: hidden;
@@ -671,8 +670,9 @@ a { color: var(--accent); }
 
   .cover { padding-top: 24px; }
   .cover-head { padding: 0 32px; }
-  .cover-stage { height: 390px; max-height: none; }
-  .cover-card { width: 58%; margin-left: -29%; }
+  /* 화면 높이에 맞춰 커진다: 작은 화면 340px, 큰 화면(1440p) 최대 640px */
+  .cover-stage { height: clamp(340px, 50vh, 640px); max-height: none; }
+  .cover-card { max-width: 66%; }
   .cover-prev { left: 24px; }
   .cover-next { right: 24px; }
   .cover-arrow { width: 52px; height: 52px; margin-top: -26px; }

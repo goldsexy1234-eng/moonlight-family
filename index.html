@@ -355,13 +355,17 @@
       function layout() {
         var wide = window.innerWidth >= 900;
         var step = wide ? 74 : 64;     // 옆 카드가 가운데에서 떨어지는 거리 (카드 너비의 %)
+        // 깊이와 원근은 카드 크기에 맞춰 늘린다 (큰 화면에서 옆 카드가 앞으로 튀어나오지 않게)
+        var w = cards[0].offsetWidth || 400;
+        var depth = w * 0.5;
+        document.querySelector('.cover-stage').style.perspective = Math.round(w * 2.4) + 'px';
         cards.forEach(function (card, i) {
           var o = i - cur;
           if (o > n / 2) o -= n;
           if (o < -n / 2) o += n;
           var a = Math.abs(o);
           var x = o === 0 ? 0 : Math.sign(o) * (step + (a - 1) * (step * 0.55));
-          var t = 'translateX(' + x + '%) translateZ(' + (-a * 220) + 'px) rotateY(' + (Math.sign(o) * 30) + 'deg)';
+          var t = 'translateX(' + (x - 50) + '%) translateZ(' + Math.round(-a * depth) + 'px) rotateY(' + (Math.sign(o) * 30) + 'deg)';
           card.style.transform = t;
           card.style.zIndex = 10 - a;
           card.style.opacity = a > 2 ? 0 : 1;

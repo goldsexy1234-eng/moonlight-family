@@ -405,3 +405,165 @@ a { color: var(--accent); }
   .hero-emblem { width: 160px; margin: 0 auto 24px; }
   .hero-text { text-align: center; }
 }
+
+/* ── 화면 구성 (2026-12-02): 왼쪽 목차 / 오른쪽 위 영상 / 오른쪽 아래 내용 ── */
+/* 폰: 위에 목차 막대 → 영상 → 내용 순서로 세로 배치 */
+
+.layout { min-height: 100vh; }
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 16px;
+  background: var(--bg);
+  border-bottom: 3px double var(--gold);
+}
+.sidebar .brand { font-size: 17px; }
+.toc {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.toc::-webkit-scrollbar { display: none; }
+.toc a {
+  padding: 6px 10px;
+  font-size: 14px;
+  color: var(--muted);
+  text-decoration: none;
+  white-space: nowrap;
+  border-radius: var(--radius);
+}
+.toc a:hover { color: var(--text); }
+.toc a[aria-current="page"] {
+  color: var(--accent-text);
+  background: var(--accent);
+}
+.sidebar-foot { display: none; }
+
+.main-col { padding: 12px; }
+
+/* 영상 칸 */
+.stage {
+  background: #1b1a17;
+  border: 1px solid var(--gold);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.stage-screen {
+  aspect-ratio: 16 / 9;
+  background: #0e1332;
+}
+.stage-screen video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #0e1332;
+}
+.playlist {
+  list-style: none;
+  margin: 0;
+  padding: 8px;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  background: #1b1a17;
+}
+.pl-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px 4px 4px;
+  font: inherit;
+  font-size: 13px;
+  white-space: nowrap;
+  color: #d9d2bf;
+  background: transparent;
+  border: 1px solid #3c3a33;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.pl-item img { width: 28px; height: 40px; object-fit: cover; border-radius: 1px; }
+.pl-item:hover { border-color: var(--gold); }
+.pl-item.is-on { color: #fff; border-color: var(--gold); background: #2a2820; }
+
+/* 내용 칸 */
+.panels {
+  margin-top: 12px;
+  background: #f9f3e4;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.panel[hidden] { display: none; }
+.panels .section { padding: 28px 0 32px; background: transparent; }
+.panels .hero { padding: 32px 0; border-bottom: 0; }
+.panels .wrap { max-width: none; }
+.panels .hero-emblem { width: 96px; }
+.panels .hero h1 { font-size: 32px; }
+.panels .section h2 { margin-bottom: 24px; }
+.panels .card { background: var(--bg); }
+
+/* 넓은 화면: 왼쪽 세로 목차 + 오른쪽 위아래 두 칸, 화면 한 장 안에 담는다 */
+@media (min-width: 900px) {
+  .layout {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    height: 100vh;
+  }
+  .sidebar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    height: 100vh;
+    padding: 24px 14px;
+    border-bottom: 0;
+    border-right: 3px double var(--gold);
+  }
+  .sidebar .brand {
+    flex-direction: column;
+    gap: 10px;
+    font-size: 20px;
+    padding-bottom: 20px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--line);
+  }
+  .sidebar .brand img { width: 72px; height: 72px; }
+  .toc { flex-direction: column; gap: 2px; overflow: visible; }
+  .toc a { padding: 10px 14px; font-size: 15px; }
+  .sidebar-foot {
+    display: block;
+    margin: auto 0 0;
+    font-size: 12px;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  .main-col {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    height: 100vh;
+    padding: 20px;
+    min-width: 0;
+  }
+  .stage { flex: none; display: flex; }
+  .stage-screen { flex: 1; aspect-ratio: auto; height: 42vh; min-width: 0; }
+  .playlist { flex-direction: column; width: 220px; overflow-y: auto; }
+  .pl-item { width: 100%; }
+  .panels {
+    flex: 1;
+    margin-top: 0;
+    overflow-y: auto;
+    min-height: 0;
+  }
+  .panels .wrap { padding: 0 32px; }
+  .panels .hero-inner { flex-direction: column; gap: 0; }
+  .panels .hero-emblem { width: 120px; margin: 0 auto 16px; }
+  .panels .hero h1 { font-size: 44px; }
+  .panels .cards { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+}

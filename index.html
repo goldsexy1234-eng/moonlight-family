@@ -30,23 +30,42 @@
     <button type="button" class="intro-skip" id="intro-skip">건너뛰기</button>
   </div>
 
-  <header class="topbar">
-    <div class="wrap topbar-inner">
-      <a class="brand" href="#top"><img src="images/emblem.png" alt="" width="26" height="26">달빛 가문</a>
-      <nav class="topnav" aria-label="바로가기">
-        <a href="#about">소개</a>
-        <a href="#members">명단</a>
-        <a href="#notice">공지</a>
-        <a href="#stream">방송</a>
-        <a href="#join">가입</a>
-      </nav>
-    </div>
-  </header>
+  <div class="layout">
 
-  <main id="top">
+  <!-- 왼쪽: 목차 -->
+  <aside class="sidebar">
+    <a class="brand" href="#home"><img src="images/emblem.png" alt="" width="30" height="30">달빛 가문</a>
+    <nav class="toc" aria-label="목차">
+      <a href="#home">대문</a>
+      <a href="#about">가문 소개</a>
+      <a href="#members">가문원 명단</a>
+      <a href="#notice">공지·일정</a>
+      <a href="#stream">방송</a>
+      <a href="#join">가입 신청</a>
+    </nav>
+    <p class="sidebar-foot">달빛 가문 · OpenMMO</p>
+  </aside>
+
+  <div class="main-col">
+
+    <!-- 오른쪽 위: 영상 (목차를 바꿔도 계속 재생된다) -->
+    <section class="stage" aria-label="영상">
+      <div class="stage-screen">
+        <video id="stage-video" src="videos/short1.mp4" poster="videos/short1.jpg" controls playsinline preload="metadata"></video>
+      </div>
+      <ul class="playlist">
+        <li><button type="button" class="pl-item is-on" data-src="videos/short1.mp4" data-poster="videos/short1.jpg"><img src="videos/short1.jpg" alt="">보스방 보물상자</button></li>
+        <li><button type="button" class="pl-item" data-src="videos/short2.mp4" data-poster="videos/short2.jpg"><img src="videos/short2.jpg" alt="">가문 상자에 보관</button></li>
+        <li><button type="button" class="pl-item" data-src="videos/short3.mp4" data-poster="videos/short3.jpg"><img src="videos/short3.jpg" alt="">토큰 던지고 반지 교환</button></li>
+        <li><button type="button" class="pl-item" data-src="videos/intro.mp4" data-poster="videos/intro.jpg"><img src="videos/intro.jpg" alt="">가문 인트로</button></li>
+      </ul>
+    </section>
+
+    <!-- 오른쪽 아래: 목차에서 고른 내용 -->
+    <main class="panels" id="top">
 
     <!-- 1. 대문 -->
-    <section class="hero">
+    <section id="home" class="panel hero">
       <div class="wrap hero-inner">
         <img class="hero-emblem" src="images/emblem.png" alt="달빛 가문 문장: 남색 방패 위 초승달과 별 두 개" width="256" height="256">
         <div class="hero-text">
@@ -63,7 +82,7 @@
     </section>
 
     <!-- 2. 가문 소개 -->
-    <section id="about" class="section">
+    <section id="about" class="panel section" hidden>
       <div class="wrap">
         <h2>가문 소개</h2>
 
@@ -84,7 +103,7 @@
     </section>
 
     <!-- 3. 가문원 명단 -->
-    <section id="members" class="section section-alt">
+    <section id="members" class="panel section" hidden>
       <div class="wrap">
         <h2>가문원 명단 <span class="count">28명</span></h2>
 
@@ -132,7 +151,7 @@
     </section>
 
     <!-- 4. 공지·일정 -->
-    <section id="notice" class="section">
+    <section id="notice" class="panel section" hidden>
       <div class="wrap">
         <h2>공지·일정</h2>
 
@@ -175,7 +194,7 @@
     </section>
 
     <!-- 5. 방송 -->
-    <section id="stream" class="section section-alt">
+    <section id="stream" class="panel section" hidden>
       <div class="wrap">
         <h2>방송</h2>
 
@@ -193,26 +212,12 @@
         </div>
         <p class="muted small">라이브 버튼은 방송 중일 때 바로 방송 화면으로 갑니다.</p>
 
-        <h3>최신 쇼츠</h3>
-        <ul class="shorts">
-          <li class="short">
-            <video src="videos/short1.mp4" poster="videos/short1.jpg" controls playsinline preload="none"></video>
-            <p>보스방 보물상자</p>
-          </li>
-          <li class="short">
-            <video src="videos/short2.mp4" poster="videos/short2.jpg" controls playsinline preload="none"></video>
-            <p>가문 상자에 보관</p>
-          </li>
-          <li class="short">
-            <video src="videos/short3.mp4" poster="videos/short3.jpg" controls playsinline preload="none"></video>
-            <p>토큰 던지고 반지 교환</p>
-          </li>
-        </ul>
+        <p class="muted small">최신 쇼츠는 위쪽 영상 칸에서 볼 수 있습니다.</p>
       </div>
     </section>
 
     <!-- 6. 가입 신청 -->
-    <section id="join" class="section">
+    <section id="join" class="panel section" hidden>
       <div class="wrap">
         <h2>가입 신청</h2>
         <p><strong>가입 조건:</strong> 누구나 신청할 수 있습니다. 레벨과 직업은 상관없습니다.</p>
@@ -239,13 +244,10 @@
       </div>
     </section>
 
-  </main>
+    </main>
 
-  <footer class="footer">
-    <div class="wrap">
-      <p>달빛 가문 · OpenMMO</p>
-    </div>
-  </footer>
+  </div>
+  </div>
 
   <script>
     // 인트로 재생
@@ -284,6 +286,49 @@
 
       // 소리와 함께 바로 재생을 시도하고, 브라우저가 막으면 입장 버튼을 보여 준다
       start(true).catch(function () { gate.hidden = false; });
+    })();
+
+    // 목차: 누른 항목의 내용만 오른쪽 아래에 보여 준다 (주소 끝 #이름 으로 기억)
+    (function () {
+      var panels = document.querySelectorAll('.panel');
+      var links = document.querySelectorAll('.toc a');
+      function show() {
+        var id = (location.hash || '#home').slice(1);
+        if (!document.getElementById(id) || !document.getElementById(id).classList.contains('panel')) id = 'home';
+        panels.forEach(function (p) { p.hidden = p.id !== id; });
+        links.forEach(function (a) {
+          if (a.getAttribute('href') === '#' + id) {
+            a.setAttribute('aria-current', 'page');
+            // 폰의 가로 목차에서 고른 항목이 보이게 옆으로 밀어 준다
+            var toc = a.parentNode;
+            toc.scrollLeft = a.offsetLeft - (toc.clientWidth - a.offsetWidth) / 2;
+          }
+          else a.removeAttribute('aria-current');
+        });
+        var area = document.querySelector('.panels');
+        if (area) area.scrollTop = 0;
+      }
+      window.addEventListener('hashchange', function () {
+        show();
+        // 폰에서는 내용 칸이 보이도록 내려 준다
+        if (window.innerWidth < 900) document.querySelector('.panels').scrollIntoView({ behavior: 'smooth' });
+      });
+      show();
+    })();
+
+    // 영상 칸: 아래 목록을 누르면 그 영상으로 바뀐다
+    (function () {
+      var video = document.getElementById('stage-video');
+      var items = document.querySelectorAll('.pl-item');
+      items.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          items.forEach(function (b) { b.classList.remove('is-on'); });
+          btn.classList.add('is-on');
+          video.poster = btn.dataset.poster;
+          video.src = btn.dataset.src;
+          video.play().catch(function () {});
+        });
+      });
     })();
 
     // 가입 신청 양식 복사 버튼

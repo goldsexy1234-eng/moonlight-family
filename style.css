@@ -249,6 +249,12 @@ a { color: var(--accent); }
 .nt-editor textarea { width: 100%; box-sizing: border-box; resize: vertical; }
 .nt-key { margin-top: 16px; padding: 12px; background: var(--bg); border: 1px dashed var(--gold); }
 .nt-key input { width: 100%; box-sizing: border-box; }
+.nt-paste {
+  display: block; width: 100%; margin: 4px 0 10px; padding: 14px;
+  font: inherit; font-size: 17px; font-weight: 700; cursor: pointer;
+  background: var(--gold); color: #fff; border: 0; border-radius: var(--radius);
+}
+.nt-paste.is-done { background: var(--accent); }
 .nt-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; align-items: center; }
 .nt-actions .btn { font: inherit; font-weight: 600; cursor: pointer; padding: 9px 26px; }
 .nt-actions .btn:disabled { opacity: .55; cursor: wait; }

@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&display=swap">
   <!-- ?v= 버전: style.css를 고칠 때마다 숫자를 바꿔야 브라우저가 예전 파일을 쓰지 않는다 (GitHub Pages는 10분 동안 기억함) -->
-  <link rel="stylesheet" href="style.css?v=20261203m">
+  <link rel="stylesheet" href="style.css?v=20261203n">
   <script>
     // 인트로: 이 창에서 처음 들어올 때만 보여 준다 (화면이 깜빡이지 않게 먼저 표시해 둔다)
     try { if (!sessionStorage.getItem('introSeen')) document.documentElement.classList.add('show-intro'); } catch (e) {}
@@ -332,7 +332,7 @@
     <section id="board" class="panel section" hidden>
       <div class="wrap">
         <h2>게시판</h2>
-        <p>가문원 누구나 글을 남길 수 있습니다. 사냥·보스 파티 모집, 좋은 아이템 자랑, 궁금한 점 모두 좋습니다. 맨 위 입력칸에 쓰면 새 글이 되고, 글 아래 "답글"로 이야기를 이어 갑니다.</p>
+        <p>가문원 누구나 글을 남길 수 있습니다. 사냥·보스 파티 모집, 좋은 아이템 자랑, 궁금한 점 모두 좋습니다. <strong>글쓰기</strong> 버튼으로 새 글을 쓰고, 글을 누르면 내용과 댓글을 볼 수 있습니다.</p>
 
         <h3>글쓰기 전에</h3>
         <ol class="rules">
@@ -342,14 +342,15 @@
           <li>전화번호, 메일 주소 같은 개인 정보는 쓰지 않습니다. 게시판 글은 누구나 볼 수 있습니다.</li>
         </ol>
 
-        <!-- 게시판 목차(분류)와 세부 목차는 아래 스크립트의 BOARD 목록으로 그린다. 세부 목차마다 giscus 글타래(term)가 따로 있다 -->
+        <!-- 게시판: 목차·세부 목차·글 목록·글 읽기·글쓰기를 아래 스크립트가 그린다.
+             글 = 저장소 Discussions의 General 분류 글(제목 앞 [세부 목차]), 목록 = board.json(.github/workflows/board.yml이 만듦), 댓글 = giscus -->
         <div class="board-tabs" id="board-tabs" role="tablist" aria-label="게시판 목차"></div>
         <div class="board-subs" id="board-subs" role="tablist" aria-label="세부 목차"></div>
         <p class="board-desc muted small" id="board-desc"></p>
         <div class="board-box" id="board-box">
-          <p class="muted small" id="board-wait">게시판을 불러오는 중입니다.</p>
+          <p class="muted small">게시판을 불러오는 중입니다.</p>
         </div>
-        <p class="muted small">게시판은 <a href="https://giscus.app/ko" target="_blank" rel="noopener">giscus</a>로 만들었습니다. 글은 GitHub에 저장됩니다.</p>
+        <p class="muted small">글과 댓글은 GitHub에 저장됩니다. 댓글 창은 <a href="https://giscus.app/ko" target="_blank" rel="noopener">giscus</a>를 씁니다.</p>
       </div>
     </section>
 
@@ -553,111 +554,241 @@
       });
     })();
 
-    // 게시판: 게시판 칸을 처음 열 때 giscus를 불러온다 (다른 칸만 보는 사람은 불러오지 않는다)
+    // 게시판: 글 목록 → 글 읽기(+댓글) / 글쓰기
+    // 글 = 저장소 Discussions의 General 분류 글. 제목 앞 [세부 목차]로 나눈다.
+    // 목록은 board.json (글·댓글이 생길 때마다 GitHub Actions가 다시 만든다). 댓글은 giscus를 글 번호로 붙인다.
     (function () {
-      var GISCUS = {
-        repo: 'goldsexy1234-eng/moonlight-family',
-        repoId: 'R_kgDOWEMHfw',               // giscus.app에서 받은 번호 (2026-12-03)
-        category: 'Announcements',
-        categoryId: 'DIC_kwDOWEMHf84DMfcK'    // Announcements 분류 번호
-      };
-      var loaded = false;
-      // 게시판 목차 → 세부 목차. term이 글이 모이는 곳의 이름이다. 이미 글이 있을 수 있으니 term은 바꾸지 않는다.
-      // 분류마다 첫 세부 목차는 예전(세부 목차가 없던 때)의 term을 그대로 이어받는다.
+      var REPO = 'goldsexy1234-eng/moonlight-family';
+      var GISCUS = { repoId: 'R_kgDOWEMHfw', category: 'General', categoryId: 'DIC_kwDOWEMHf84DMfcL' };
+      // 목차 → 세부 목차. 세부 목차 이름이 글 제목 앞 [ ] 안에 들어가므로, 이미 글이 있는 이름은 바꾸지 않는다.
       var BOARD = [
         { name: '자유게시판', subs: [
-          { name: '잡담', term: '달빛 가문 게시판', desc: '아무 이야기나 편하게 남기는 곳입니다.' },
-          { name: '가입 인사', term: '달빛 가문 게시판 - 자유 - 가입 인사', desc: '새로 온 가문원이 인사를 남기는 곳입니다. 캐릭터 이름과 직업을 적어 주세요.' },
-          { name: '방송 이야기', term: '달빛 가문 게시판 - 자유 - 방송 이야기', desc: '기사왕 바이브플레이 방송 감상과 다음 방송에 바라는 점을 남깁니다.' },
-          { name: '건의', term: '달빛 가문 게시판 - 자유 - 건의', desc: '가문 운영, 홈페이지에 바라는 점을 적어 주세요.' }
+          { name: '잡담', desc: '아무 이야기나 편하게 남기는 곳입니다.' },
+          { name: '가입 인사', desc: '새로 온 가문원이 인사를 남기는 곳입니다. 캐릭터 이름과 직업을 적어 주세요.' },
+          { name: '방송 이야기', desc: '기사왕 바이브플레이 방송 감상과 다음 방송에 바라는 점을 남깁니다.' },
+          { name: '건의', desc: '가문 운영, 홈페이지에 바라는 점을 적어 주세요.' }
         ]},
         { name: '사냥·파티 모집', subs: [
-          { name: '던전 사냥', term: '달빛 가문 게시판 - 사냥 파티 모집', desc: '같이 던전을 돌 사람을 모읍니다. 던전, 층, 시간, 인원을 적어 주세요.' },
-          { name: '보스 파티', term: '달빛 가문 게시판 - 사냥 - 보스 파티', desc: '메두사 같은 보스를 같이 잡을 파티를 모읍니다. 보스, 시간, 필요한 직업을 적어 주세요.' },
-          { name: '열쇠 사냥', term: '달빛 가문 게시판 - 사냥 - 열쇠 사냥', desc: '계단방 열쇠를 같이 구할 사람을 모읍니다. 던전과 몇 층 열쇠인지 적어 주세요.' },
-          { name: '초보 도움', term: '달빛 가문 게시판 - 사냥 - 초보 도움', desc: '낮은 레벨 가문원의 사냥을 도와줄 사람, 도움 받을 사람이 만나는 곳입니다.' }
+          { name: '던전 사냥', desc: '같이 던전을 돌 사람을 모읍니다. 던전, 층, 시간, 인원을 적어 주세요.' },
+          { name: '보스 파티', desc: '메두사 같은 보스를 같이 잡을 파티를 모읍니다. 보스, 시간, 필요한 직업을 적어 주세요.' },
+          { name: '열쇠 사냥', desc: '계단방 열쇠를 같이 구할 사람을 모읍니다. 던전과 몇 층 열쇠인지 적어 주세요.' },
+          { name: '초보 도움', desc: '낮은 레벨 가문원의 사냥을 도와줄 사람, 도움 받을 사람이 만나는 곳입니다.' }
         ]},
         { name: '아이템 자랑', subs: [
-          { name: '장비', term: '달빛 가문 게시판 - 아이템 자랑', desc: '좋은 무기, 방어구, 장신구를 자랑합니다. 스크린샷이 있으면 더 좋습니다.' },
-          { name: '강화 성공', term: '달빛 가문 게시판 - 자랑 - 강화 성공', desc: '강화 주문서로 강화에 성공한 장비를 자랑합니다.' },
-          { name: '보스 처치', term: '달빛 가문 게시판 - 자랑 - 보스 처치', desc: '보스를 잡은 이야기와 보상을 자랑합니다.' }
+          { name: '장비', desc: '좋은 무기, 방어구, 장신구를 자랑합니다.' },
+          { name: '강화 성공', desc: '강화 주문서로 강화에 성공한 장비를 자랑합니다.' },
+          { name: '보스 처치', desc: '보스를 잡은 이야기와 보상을 자랑합니다.' }
         ]},
         { name: '질문·답변', subs: [
-          { name: '초보 질문', term: '달빛 가문 게시판 - 질문 답변', desc: '처음 시작해서 궁금한 점을 편하게 묻습니다.' },
-          { name: '던전 공략', term: '달빛 가문 게시판 - 질문 - 던전 공략', desc: '던전 길, 몬스터, 보스 기믹을 묻고 답합니다.' },
-          { name: '장비·강화', term: '달빛 가문 게시판 - 질문 - 장비 강화', desc: '어떤 장비를 쓸지, 강화를 언제 할지 묻고 답합니다.' },
-          { name: '상점·거래', term: '달빛 가문 게시판 - 질문 - 상점 거래', desc: '어느 상인에게 무엇을 사고파는지 묻고 답합니다. 아이템·골드를 빌려 달라는 글은 올리지 않습니다.' }
+          { name: '초보 질문', desc: '처음 시작해서 궁금한 점을 편하게 묻습니다.' },
+          { name: '던전 공략', desc: '던전 길, 몬스터, 보스 기믹을 묻고 답합니다.' },
+          { name: '장비·강화', desc: '어떤 장비를 쓸지, 강화를 언제 할지 묻고 답합니다.' },
+          { name: '상점·거래', desc: '어느 상인에게 무엇을 사고파는지 묻고 답합니다. 아이템·골드를 빌려 달라는 글은 올리지 않습니다.' }
         ]}
       ];
-      var cur = 0, sub = 0;
+      var ALL = -1;                 // 세부 목차 "전체"
+      var cur = 0, sub = ALL;       // 지금 목차, 세부 목차
+      var view = 'list', postNo = 0;
+      var posts = null, loading = false, started = false;
+      var box = document.getElementById('board-box');
+
       try {
-        var saved = (sessionStorage.getItem('boardTab2') || '0,0').split(',');
+        var saved = (sessionStorage.getItem('boardTab3') || '0,-1').split(',');
         cur = Math.max(0, Math.min(BOARD.length - 1, +saved[0] || 0));
-        sub = Math.max(0, Math.min(BOARD[cur].subs.length - 1, +saved[1] || 0));
+        sub = Math.max(ALL, Math.min(BOARD[cur].subs.length - 1, saved[1] === undefined ? ALL : +saved[1]));
       } catch (e) {}
-      function remember() { try { sessionStorage.setItem('boardTab2', cur + ',' + sub); } catch (e) {} }
-      function reload() { if (loaded) { loaded = false; load(); } }
-      function btn(cls, text, on, onClick) {
-        var b = document.createElement('button');
-        b.type = 'button'; b.className = cls + (on ? ' is-on' : ''); b.setAttribute('role', 'tab');
-        b.setAttribute('aria-selected', on ? 'true' : 'false'); b.textContent = text;
-        b.addEventListener('click', onClick);
-        return b;
+      function remember() { try { sessionStorage.setItem('boardTab3', cur + ',' + sub); } catch (e) {} }
+
+      function el(tag, cls, text) {
+        var e = document.createElement(tag);
+        if (cls) e.className = cls;
+        if (text != null) e.textContent = text;   // 글은 늘 textContent로 넣는다 (HTML로 해석하지 않음)
+        return e;
       }
-      function mark() {
+      function button(cls, text, onClick) {
+        var b = el('button', cls, text); b.type = 'button'; b.addEventListener('click', onClick); return b;
+      }
+      function day(iso) {
+        var d = new Date(iso); if (isNaN(d)) return '';
+        return String(d.getMonth() + 1).padStart(2, '0') + '.' + String(d.getDate()).padStart(2, '0');
+      }
+      // 이 글은 어느 목차·세부 목차인가 (모르는 이름이면 자유게시판 > 잡담)
+      function where(p) {
+        for (var i = 0; i < BOARD.length; i++)
+          for (var j = 0; j < BOARD[i].subs.length; j++)
+            if (BOARD[i].subs[j].name === p.sub) return [i, j];
+        return [0, 0];
+      }
+
+      // ---- 목차와 세부 목차 ----
+      function drawTabs() {
         var tb = document.getElementById('board-tabs'), sb = document.getElementById('board-subs');
         tb.textContent = ''; sb.textContent = '';
         BOARD.forEach(function (g, i) {
-          tb.appendChild(btn('board-tab', g.name, i === cur, function () {
-            if (i === cur) return;
-            cur = i; sub = 0; remember(); mark(); reload();
-          }));
+          var b = button('board-tab' + (i === cur ? ' is-on' : ''), g.name, function () {
+            cur = i; sub = ALL; view = 'list'; remember(); draw();
+          });
+          b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', i === cur ? 'true' : 'false');
+          tb.appendChild(b);
         });
-        BOARD[cur].subs.forEach(function (s, j) {
-          sb.appendChild(btn('board-sub', s.name, j === sub, function () {
-            if (j === sub) return;
-            sub = j; remember(); mark(); reload();
-          }));
+        var items = [{ name: '전체' }].concat(BOARD[cur].subs);
+        items.forEach(function (s, k) {
+          var j = k - 1;
+          var b = button('board-sub' + (j === sub ? ' is-on' : ''), s.name, function () {
+            sub = j; view = 'list'; remember(); draw();
+          });
+          b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', j === sub ? 'true' : 'false');
+          sb.appendChild(b);
         });
-        document.getElementById('board-desc').textContent = BOARD[cur].subs[sub].desc;
+        document.getElementById('board-desc').textContent =
+          sub === ALL ? BOARD[cur].name + '의 모든 글입니다.' : BOARD[cur].subs[sub].desc;
       }
-      mark();
-      function load() {
-        if (loaded || location.hash !== '#board') return;
-        loaded = true;
-        var box = document.getElementById('board-box');
-        if (!GISCUS.repoId || !GISCUS.categoryId) {
-          document.getElementById('board-wait').textContent = '게시판을 준비하고 있습니다. 곧 열립니다.';
+
+      // ---- 글 목록 ----
+      function listPosts() {
+        return (posts || []).filter(function (p) {
+          var w = where(p); return w[0] === cur && (sub === ALL || w[1] === sub);
+        });
+      }
+      function drawList() {
+        var bar = el('div', 'board-bar');
+        var list = listPosts();
+        bar.appendChild(el('span', 'muted small', '글 ' + list.length + '개'));
+        var right = el('span', 'board-bar-right');
+        right.appendChild(button('board-refresh', '새로고침', function () { posts = null; fetchPosts(true); }));
+        right.appendChild(button('btn board-write-btn', '글쓰기', function () { view = 'write'; draw(); }));
+        bar.appendChild(right);
+        box.appendChild(bar);
+
+        if (!list.length) {
+          box.appendChild(el('p', 'board-empty muted', '아직 글이 없습니다. 첫 글을 남겨 주세요.'));
           return;
         }
-        box.innerHTML = '<p class="muted small" id="board-wait">게시판을 불러오는 중입니다.</p>';
+        var ul = el('ul', 'board-list');
+        list.forEach(function (p) {
+          var li = el('li');
+          var a = button('board-item', null, function () { view = 'post'; postNo = p.n; draw(); });
+          var t = el('span', 'board-item-title');
+          if (sub === ALL && p.sub) t.appendChild(el('span', 'board-item-sub', '[' + p.sub + '] '));
+          t.appendChild(document.createTextNode(p.title));
+          if (p.comments) t.appendChild(el('span', 'board-item-count', ' [' + p.comments + ']'));
+          a.appendChild(t);
+          a.appendChild(el('span', 'board-item-meta', p.author + ' · ' + day(p.date)));
+          li.appendChild(a); ul.appendChild(li);
+        });
+        box.appendChild(ul);
+      }
+
+      // ---- 글 읽기 + 댓글 ----
+      function drawPost() {
+        var p = (posts || []).filter(function (x) { return x.n === postNo; })[0];
+        box.appendChild(button('board-back', '← 목록으로', function () { view = 'list'; draw(); }));
+        if (!p) { box.appendChild(el('p', 'muted', '글을 찾지 못했습니다. 지워졌을 수 있습니다.')); return; }
+        var art = el('article', 'board-post');
+        if (p.sub) art.appendChild(el('p', 'board-post-sub', p.sub));
+        art.appendChild(el('h3', 'board-post-title', p.title));
+        art.appendChild(el('p', 'board-post-meta muted small', p.author + ' · ' + new Date(p.date).toLocaleString('ko-KR', { dateStyle: 'medium', timeStyle: 'short' })));
+        art.appendChild(el('div', 'board-post-body', p.body || '(내용 없음)'));
+        box.appendChild(art);
+
+        box.appendChild(el('h4', 'board-cmt-title', '댓글'));
+        var c = el('div', 'board-cmt');
+        box.appendChild(c);
         var s = document.createElement('script');
-        s.src = 'https://giscus.app/client.js';
-        s.async = true;
-        s.crossOrigin = 'anonymous';
+        s.src = 'https://giscus.app/client.js'; s.async = true; s.crossOrigin = 'anonymous';
         var attrs = {
-          'data-repo': GISCUS.repo,
-          'data-repo-id': GISCUS.repoId,
-          'data-category': GISCUS.category,
-          'data-category-id': GISCUS.categoryId,
-          'data-mapping': 'specific',
-          'data-term': BOARD[cur].subs[sub].term,
-          'data-strict': '1',
-          'data-reactions-enabled': '1',
-          'data-emit-metadata': '0',
-          'data-input-position': 'top',
-          'data-theme': 'light',
-          'data-lang': 'ko',
-          'data-loading': 'lazy'
+          'data-repo': REPO, 'data-repo-id': GISCUS.repoId,
+          'data-category': GISCUS.category, 'data-category-id': GISCUS.categoryId,
+          'data-mapping': 'number', 'data-term': String(p.n),
+          'data-reactions-enabled': '1', 'data-emit-metadata': '0', 'data-input-position': 'top',
+          'data-theme': 'light', 'data-lang': 'ko', 'data-loading': 'lazy'
         };
         Object.keys(attrs).forEach(function (k) { s.setAttribute(k, attrs[k]); });
-        box.appendChild(s);
-        document.getElementById('board-wait').remove();
+        c.appendChild(s);
+        var gh = el('a', 'muted small', 'GitHub에서 이 글 보기 (글 고치기·지우기)');
+        gh.href = 'https://github.com/' + REPO + '/discussions/' + p.n; gh.target = '_blank'; gh.rel = 'noopener';
+        var gp = el('p', 'board-gh'); gp.appendChild(gh); box.appendChild(gp);
       }
-      window.addEventListener('hashchange', load);
+
+      // ---- 글쓰기 ----
+      function drawWrite() {
+        box.appendChild(button('board-back', '← 목록으로', function () { view = 'list'; draw(); }));
+        var f = el('div', 'board-form');
+        f.appendChild(el('h3', null, '글쓰기'));
+
+        f.appendChild(el('label', 'board-label', '세부 목차'));
+        var sel = el('select', 'board-input');
+        BOARD.forEach(function (g, i) {
+          var og = document.createElement('optgroup'); og.label = g.name;
+          g.subs.forEach(function (s, j) {
+            var o = el('option', null, s.name); o.value = s.name;
+            if (i === cur && (j === sub || (sub === ALL && j === 0))) o.selected = true;
+            og.appendChild(o);
+          });
+          sel.appendChild(og);
+        });
+        f.appendChild(sel);
+
+        f.appendChild(el('label', 'board-label', '제목'));
+        var ti = el('input', 'board-input'); ti.type = 'text'; ti.maxLength = 80; ti.placeholder = '제목을 적어 주세요';
+        f.appendChild(ti);
+
+        f.appendChild(el('label', 'board-label', '내용'));
+        var ta = el('textarea', 'board-input'); ta.rows = 8; ta.placeholder = '내용을 적어 주세요';
+        f.appendChild(ta);
+
+        var guide = el('ol', 'board-guide small');
+        ['아래 "GitHub에 올리기"를 누르면 새 창에 GitHub 글쓰기 화면이 열리고, 방금 쓴 제목과 내용이 그대로 들어가 있습니다.',
+         '처음이면 GitHub 로그인이 먼저 나옵니다 (계정은 무료로 만들 수 있습니다).',
+         '그 화면 아래의 초록색 "Start discussion" 버튼을 누르면 글이 올라갑니다.',
+         '홈페이지 목록에는 1~2분 뒤에 나옵니다. 안 보이면 목록의 "새로고침"을 누르세요.'
+        ].forEach(function (t) { guide.appendChild(el('li', null, t)); });
+        f.appendChild(guide);
+
+        var msg = el('p', 'board-msg small');
+        var go = button('btn', 'GitHub에 올리기', function () {
+          var title = ti.value.trim(), body = ta.value.trim();
+          if (!title) { msg.textContent = '제목을 적어 주세요.'; ti.focus(); return; }
+          if (!body) { msg.textContent = '내용을 적어 주세요.'; ta.focus(); return; }
+          var url = 'https://github.com/' + REPO + '/discussions/new?category=general' +
+            '&title=' + encodeURIComponent('[' + sel.value + '] ' + title) +
+            '&body=' + encodeURIComponent(body);
+          window.open(url, '_blank', 'noopener');
+          msg.textContent = '새 창에서 초록색 "Start discussion" 버튼을 누르면 글이 올라갑니다. 1~2분 뒤 목록에 나옵니다.';
+        });
+        var acts = el('div', 'board-actions'); acts.appendChild(go); f.appendChild(acts);
+        f.appendChild(msg);
+        box.appendChild(f);
+        ti.focus();
+      }
+
+      function draw() {
+        drawTabs();
+        box.textContent = '';
+        if (posts === null) { box.appendChild(el('p', 'muted small', '게시판을 불러오는 중입니다.')); fetchPosts(false); return; }
+        if (view === 'post') drawPost();
+        else if (view === 'write') drawWrite();
+        else drawList();
+      }
+      function fetchPosts(force) {
+        if (loading) return;
+        loading = true;
+        fetch('board.json?t=' + Date.now(), { cache: 'no-store' })
+          .then(function (r) { return r.ok ? r.json() : { posts: [] }; })
+          .then(function (d) { posts = (d && d.posts) || []; })
+          .catch(function () { posts = []; })
+          .then(function () { loading = false; draw(); });
+      }
+      // 게시판 칸을 처음 열 때 불러온다
+      function start() {
+        if (started || location.hash !== '#board') return;
+        started = true; draw();
+      }
+      drawTabs();
+      window.addEventListener('hashchange', start);
       var origShow = window.tocShow;
-      window.tocShow = function () { origShow(); load(); };
-      load();
+      window.tocShow = function () { origShow(); start(); };
+      start();
     })();
 
     // 공지·일정: notice.json을 읽어서 그리고, 가주는 홈페이지에서 바로 고쳐 저장한다 (GitHub API로 notice.json을 고친다)

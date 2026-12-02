@@ -653,6 +653,53 @@ a { color: var(--accent); }
   border-bottom-color: var(--gold);
 }
 .board-desc { margin: 10px 0 0; }
+
+/* 게시판 글 목록 */
+.board-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.board-bar-right { display: flex; gap: 6px; align-items: center; }
+.board-refresh, .board-back {
+  font: inherit; font-size: 14px; padding: 7px 12px; cursor: pointer;
+  background: var(--bg-alt); color: var(--text); border: 1px solid var(--line); border-radius: var(--radius);
+}
+.board-refresh:hover, .board-back:hover { border-color: var(--gold); }
+.board-write-btn { font: inherit; font-weight: 700; padding: 8px 20px; cursor: pointer; }
+.board-empty { padding: 28px 0; text-align: center; }
+.board-list { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--accent); }
+.board-list li { border-bottom: 1px solid var(--line); }
+.board-item {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; width: 100%;
+  padding: 12px 6px; background: transparent; border: 0; text-align: left; cursor: pointer;
+  font: inherit; color: var(--text);
+}
+.board-item:hover { background: #f6eedb; }
+.board-item-title { flex: 1 1 240px; min-width: 0; }
+.board-item-sub { color: var(--muted); font-size: 14px; }
+.board-item-count { color: var(--gold); font-weight: 700; font-size: 14px; }
+.board-item-meta { color: var(--muted); font-size: 13px; white-space: nowrap; }
+
+/* 글 읽기 */
+.board-post { margin: 14px 0 6px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.board-post-sub { margin: 0 0 4px; color: var(--gold); font-size: 14px; font-weight: 700; }
+.board-post-title { margin: 0 0 6px; font-size: 21px; }
+.board-post-meta { margin: 0 0 14px; }
+.board-post-body { white-space: pre-wrap; word-break: break-word; line-height: 1.75; }
+.board-cmt-title { margin: 20px 0 8px; font-size: 16px; }
+.board-gh { margin: 10px 0 0; text-align: right; }
+
+/* 글쓰기 */
+.board-form h3 { margin-top: 14px; }
+.board-label { display: block; margin: 14px 0 6px; font-weight: 700; font-size: 15px; }
+.board-input {
+  display: block; width: 100%; box-sizing: border-box; padding: 9px 10px;
+  font: inherit; font-size: 15px; color: var(--text); background: #fff;
+  border: 1px solid var(--line); border-radius: var(--radius);
+}
+textarea.board-input { resize: vertical; line-height: 1.6; }
+.board-guide { margin: 16px 0 0; padding: 12px 12px 12px 30px; background: var(--bg); border: 1px dashed var(--gold); }
+.board-guide li { margin: 3px 0; }
+.board-actions { margin-top: 14px; }
+.board-actions .btn { font: inherit; font-weight: 700; cursor: pointer; padding: 10px 28px; }
+.board-msg { color: var(--accent); margin: 10px 0 0; }
 .board-box {
   margin: 12px 0 12px;
   padding: 16px;

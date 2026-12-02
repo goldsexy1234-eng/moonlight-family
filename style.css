@@ -561,6 +561,16 @@ a { color: var(--accent); }
 .panels .section h2 { margin-bottom: 24px; }
 .panels .card { background: var(--bg); }
 
+/* 게시판 (giscus) */
+.board-box {
+  margin: 20px 0 12px;
+  padding: 16px;
+  min-height: 160px;
+  background: #fffdf7;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
 /* 넘겨 보는 목차 (가운데 카드가 크게, 옆 카드는 비스듬히 뒤로) */
 .cover {
   padding: 20px 0 8px;

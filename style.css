@@ -562,8 +562,35 @@ a { color: var(--accent); }
 .panels .card { background: var(--bg); }
 
 /* 게시판 (giscus) */
+/* 게시판 안 목차 (분류 탭) */
+.board-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 24px 0 0;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--accent);
+}
+.board-tab {
+  font: inherit;
+  font-size: 15px;
+  padding: 8px 14px;
+  background: var(--bg-alt);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.board-tab:hover { border-color: var(--gold); }
+.board-tab.is-on {
+  background: var(--accent);
+  color: var(--accent-text);
+  border-color: var(--accent);
+  font-weight: 700;
+}
+.board-desc { margin: 10px 0 0; }
 .board-box {
-  margin: 20px 0 12px;
+  margin: 12px 0 12px;
   padding: 16px;
   min-height: 160px;
   background: #fffdf7;

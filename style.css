@@ -475,6 +475,31 @@ a { color: var(--accent); }
   pointer-events: none;
 }
 .stage-screen.is-square .stage-mark { display: none; }
+/* 영상 양옆 이전·다음 화살표 (아래 넘겨 보는 목차 화살표와 같은 모양) */
+.stage-arrow {
+  position: absolute;
+  top: 42%;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-top: -22px;
+  padding: 0;
+  color: var(--accent-text);
+  background: rgba(36, 48, 107, .88);
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, .35);
+}
+.stage-arrow:hover { background: var(--accent); }
+/* 세로 영상(9:16) 바로 옆에 붙인다. 영상 너비 = 칸 높이(100cqh) × 9/16 */
+.stage-screen { container-type: size; }
+.stage-prev { right: calc(50% + 100cqh * 9 / 32 + 12px); }
+.stage-next { left: calc(50% + 100cqh * 9 / 32 + 12px); }
+.stage-screen.is-square .stage-prev { right: calc(50% + 50cqh + 12px); }
+.stage-screen.is-square .stage-next { left: calc(50% + 50cqh + 12px); }
 .stage-side { background: #1b1a17; }
 .stage-side-title {
   margin: 0;

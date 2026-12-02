@@ -456,14 +456,18 @@ a { color: var(--accent); }
 }
 .stage-screen {
   aspect-ratio: 16 / 6.3; /* 16:9 높이의 70% (2026-12-02 줄임) */
-  background: #0e1332;
+  /* 세로 영상 양옆 빈 곳: 가문 영지(기사단 숙소) 그림. 영상이 돋보이게 살짝 어둡게 */
+  background:
+    linear-gradient(rgba(20, 16, 10, .38), rgba(20, 16, 10, .38)),
+    url("images/estate.jpg") center 40% / cover no-repeat,
+    #1b1a17;
 }
 .stage-screen video {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
-  background: #0e1332;
+  background: transparent;
 }
 .playlist {
   list-style: none;
@@ -531,8 +535,8 @@ a { color: var(--accent); }
 .cover-count { margin: 0; font-size: 14px; color: var(--muted); letter-spacing: .05em; }
 .cover-stage {
   position: relative;
-  height: 46vw;
-  max-height: 230px;
+  height: 52vw;
+  max-height: 300px;
   margin-top: 14px;
   perspective: 1100px;
 }
@@ -548,8 +552,8 @@ a { color: var(--accent); }
   position: absolute;
   left: 50%;
   top: 0;
-  width: 64%;
-  margin-left: -32%;
+  width: 80%;
+  margin-left: -40%;
   aspect-ratio: 8 / 5;
   max-height: 100%;
   border: 1px solid #8a7444;
@@ -667,8 +671,8 @@ a { color: var(--accent); }
 
   .cover { padding-top: 24px; }
   .cover-head { padding: 0 32px; }
-  .cover-stage { height: 300px; max-height: none; }
-  .cover-card { width: 44%; margin-left: -22%; }
+  .cover-stage { height: 390px; max-height: none; }
+  .cover-card { width: 58%; margin-left: -29%; }
   .cover-prev { left: 24px; }
   .cover-next { right: 24px; }
   .cover-arrow { width: 52px; height: 52px; margin-top: -26px; }

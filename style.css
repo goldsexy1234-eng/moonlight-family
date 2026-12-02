@@ -467,8 +467,9 @@ a { color: var(--accent); }
 .stage-mark {
   position: absolute;
   left: 50%;
-  top: 80%;
-  height: 22%;
+  /* 실제 영상 높이 = 칸 높이와 (칸 너비×16/9) 중 작은 쪽. 영상은 칸 가운데에 놓인다 */
+  top: calc(50% + min(100cqh, 177.78cqw) * .30);
+  height: calc(min(100cqh, 177.78cqw) * .22);
   aspect-ratio: 1;
   transform: translate(-50%, -50%);
   opacity: .92;
@@ -494,12 +495,12 @@ a { color: var(--accent); }
   box-shadow: 0 3px 8px rgba(0, 0, 0, .35);
 }
 .stage-arrow:hover { background: var(--accent); }
-/* 세로 영상(9:16) 바로 옆에 붙인다. 영상 너비 = 칸 높이(100cqh) × 9/16 */
+/* 세로 영상(9:16) 바로 옆에 붙인다. 영상이 칸을 꽉 채우면(오른쪽 세로 칸) 영상 안쪽 가장자리로 들어온다 */
 .stage-screen { container-type: size; }
-.stage-prev { right: calc(50% + 100cqh * 9 / 32 + 12px); }
-.stage-next { left: calc(50% + 100cqh * 9 / 32 + 12px); }
-.stage-screen.is-square .stage-prev { right: calc(50% + 50cqh + 12px); }
-.stage-screen.is-square .stage-next { left: calc(50% + 50cqh + 12px); }
+.stage-prev { right: min(calc(100% - 54px), calc(50% + min(100cqw, 56.25cqh) / 2 + 12px)); }
+.stage-next { left: min(calc(100% - 54px), calc(50% + min(100cqw, 56.25cqh) / 2 + 12px)); }
+.stage-screen.is-square .stage-prev { right: min(calc(100% - 54px), calc(50% + min(100cqw, 100cqh) / 2 + 12px)); }
+.stage-screen.is-square .stage-next { left: min(calc(100% - 54px), calc(50% + min(100cqw, 100cqh) / 2 + 12px)); }
 .stage-side { background: #1b1a17; }
 .stage-side-title {
   margin: 0;
@@ -738,4 +739,22 @@ a { color: var(--accent); }
   .cover-prev { left: 24px; }
   .cover-next { right: 24px; }
   .cover-arrow { width: 52px; height: 52px; margin-top: -26px; }
+}
+
+/* 아주 넓은 화면 (2026-12-03): 목차 | 가운데 내용 | 오른쪽 세로 영상 칸.
+   세로 쇼츠가 세로 칸을 꽉 채워 크게 나온다. 영상 아래에 최신 영상 목록 */
+@media (min-width: 1200px) {
+  .main-col { flex-direction: row; align-items: stretch; }
+  .panels { order: 1; min-width: 0; }
+  .stage {
+    order: 2;
+    flex-direction: column;
+    /* 너비 = (영상 높이) × 9/16. 영상 높이 = 화면 높이 − 여백 − 목록 */
+    width: clamp(280px, calc((100vh - 330px) * .5625), 600px);
+    height: calc(100vh - 40px);
+  }
+  .stage-screen { flex: 1; height: auto; min-height: 0; }
+  .stage-side { width: 100%; height: auto; flex: none; }
+  .stage-side-title { border-top: 1px solid #3c3a33; }
+  .playlist { flex: none; max-height: 250px; }
 }

@@ -455,7 +455,7 @@ a { color: var(--accent); }
   overflow: hidden;
 }
 .stage-screen {
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 16 / 6.3; /* 16:9 높이의 70% (2026-12-02 줄임) */
   background: #0e1332;
 }
 .stage-screen video {
@@ -650,7 +650,7 @@ a { color: var(--accent); }
     min-width: 0;
   }
   .stage { flex: none; display: flex; }
-  .stage-screen { flex: 1; aspect-ratio: auto; height: 42vh; min-width: 0; }
+  .stage-screen { flex: 1; aspect-ratio: auto; height: 29.4vh; /* 42vh의 70% */ min-width: 0; }
   .playlist { flex-direction: column; width: 220px; overflow-y: auto; }
   .pl-item { width: 100%; }
   .panels {

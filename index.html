@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&display=swap">
   <!-- ?v= 버전: style.css를 고칠 때마다 숫자를 바꿔야 브라우저가 예전 파일을 쓰지 않는다 (GitHub Pages는 10분 동안 기억함) -->
-  <link rel="stylesheet" href="style.css?v=20261203a">
+  <link rel="stylesheet" href="style.css?v=20261203c">
   <script>
     // 인트로: 이 창에서 처음 들어올 때만 보여 준다 (화면이 깜빡이지 않게 먼저 표시해 둔다)
     try { if (!sessionStorage.getItem('introSeen')) document.documentElement.classList.add('show-intro'); } catch (e) {}
@@ -53,13 +53,18 @@
     <section class="stage" aria-label="영상">
       <div class="stage-screen">
         <video id="stage-video" src="videos/short1.mp4" poster="videos/short1.jpg" controls playsinline preload="metadata"></video>
+        <!-- 세로 쇼츠 아래쪽 검은 빈 곳에 가문 문장 (인트로처럼 정사각 영상일 때는 숨김) -->
+        <img class="stage-mark" src="images/emblem.png" alt="" aria-hidden="true">
       </div>
+      <div class="stage-side">
+      <p class="stage-side-title">최신 영상</p>
       <ul class="playlist">
         <li><button type="button" class="pl-item is-on" data-src="videos/short1.mp4" data-poster="videos/short1.jpg"><img src="videos/short1.jpg" alt="">보스방 보물상자</button></li>
         <li><button type="button" class="pl-item" data-src="videos/short2.mp4" data-poster="videos/short2.jpg"><img src="videos/short2.jpg" alt="">가문 상자에 보관</button></li>
         <li><button type="button" class="pl-item" data-src="videos/short3.mp4" data-poster="videos/short3.jpg"><img src="videos/short3.jpg" alt="">토큰 던지고 반지 교환</button></li>
-        <li><button type="button" class="pl-item" data-src="videos/intro.mp4" data-poster="videos/intro.jpg"><img src="videos/intro.jpg" alt="">가문 인트로</button></li>
+        <li><button type="button" class="pl-item" data-src="videos/intro.mp4" data-poster="videos/intro.jpg" data-square="1"><img src="videos/intro.jpg" alt="">가문 인트로</button></li>
       </ul>
+      </div>
     </section>
 
     <!-- 오른쪽 아래: 목차에서 고른 내용 -->
@@ -439,6 +444,7 @@
           items.forEach(function (b) { b.classList.remove('is-on'); });
           btn.classList.add('is-on');
           video.poster = btn.dataset.poster;
+          document.querySelector('.stage-screen').classList.toggle('is-square', !!btn.dataset.square);
           video.src = btn.dataset.src;
           video.play().catch(function () {});
         });

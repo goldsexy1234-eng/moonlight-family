@@ -462,6 +462,29 @@ a { color: var(--accent); }
     url("images/estate.jpg") center 40% / cover no-repeat,
     #1b1a17;
 }
+.stage-screen { position: relative; }
+/* 가문 문장: 세로 쇼츠(9:16)의 아래쪽 검은 칸 가운데. 영상 높이(H) 기준 위치 */
+.stage-mark {
+  position: absolute;
+  left: 50%;
+  top: 80%;
+  height: 22%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  opacity: .92;
+  pointer-events: none;
+}
+.stage-screen.is-square .stage-mark { display: none; }
+.stage-side { background: #1b1a17; }
+.stage-side-title {
+  margin: 0;
+  padding: 10px 12px 0;
+  font-family: var(--heading-font);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  color: var(--gold);
+}
 .stage-screen video {
   display: block;
   width: 100%;
@@ -654,7 +677,13 @@ a { color: var(--accent); }
   }
   .stage { flex: none; display: flex; }
   .stage-screen { flex: 1; aspect-ratio: auto; height: 29.4vh; /* 42vh의 70% */ min-width: 0; }
-  .playlist { flex-direction: column; width: 220px; overflow-y: auto; }
+  .stage-side { display: flex; flex-direction: column; width: 220px; flex: none; height: 29.4vh; }
+  .stage-side-title {
+    padding: 12px 14px 10px;
+    border-bottom: 1px solid #3c3a33;
+    font-size: 15px;
+  }
+  .playlist { flex-direction: column; flex: 1; min-height: 0; overflow-y: auto; }
   .pl-item { width: 100%; }
   .panels {
     flex: 1;
@@ -670,8 +699,8 @@ a { color: var(--accent); }
 
   .cover { padding-top: 24px; }
   .cover-head { padding: 0 32px; }
-  /* 화면 높이에 맞춰 커진다: 작은 화면 340px, 큰 화면(1440p) 최대 640px */
-  .cover-stage { height: clamp(340px, 50vh, 640px); max-height: none; }
+  /* 화면 높이에 맞춰 커진다: 작은 화면 300px, 큰 화면(1440p) 최대 480px (12-03 줄임) */
+  .cover-stage { height: clamp(300px, 38vh, 480px); max-height: none; }
   .cover-card { max-width: 66%; }
   .cover-prev { left: 24px; }
   .cover-next { right: 24px; }

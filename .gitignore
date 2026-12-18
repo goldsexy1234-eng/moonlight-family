@@ -3,6 +3,7 @@
 !/.gitignore
 !/.nojekyll
 !/index.html
+!/vibeplay.html
 !/style.css
 !/notice.json
 !/board.json

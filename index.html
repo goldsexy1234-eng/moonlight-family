@@ -83,7 +83,7 @@
     <section class="cover" aria-label="목차 넘겨 보기">
       <div class="cover-head">
         <h2 class="cover-title">달빛 가문 둘러보기</h2>
-        <p class="cover-count"><span id="cover-now">1</span> / <span id="cover-total">6</span></p>
+        <p class="cover-count"><span id="cover-now">1</span> / <span id="cover-total">7</span></p>
       </div>
       <div class="cover-stage">
         <button type="button" class="cover-arrow cover-prev" aria-label="이전 목차">
@@ -93,7 +93,7 @@
           <li class="cover-card" data-id="home" data-desc="가문의 첫 화면입니다. 가주와 가문원 수를 한눈에 봅니다."><img src="images/toc/home.jpg?v=2" alt="크리스마스 나무가 선 낮의 마을 광장" width="800" height="500"><span>홈</span></li>
           <li class="cover-card" data-id="about" data-desc="가주 인사말과 가문 규칙, 주로 모이는 시간을 적었습니다."><img src="images/toc/about.jpg?v=2" alt="가문 영지 기사단 숙소 안" width="800" height="500"><span>가문 소개</span></li>
           <li class="cover-card" data-id="members" data-desc="가주, 원로, 가족 28명의 레벨과 직업입니다."><img src="images/toc/members.jpg?v=2" alt="마을에서 함께 걷는 가문원들" width="800" height="500"><span>가문원 명단</span></li>
-          <li class="cover-card" data-id="notice" data-desc="최근 공지와 방송 시간, 이번 주 방송 주제입니다."><img src="images/toc/notice.jpg?v=2" alt="밤 마을의 보관함 건물 앞" width="800" height="500"><span>공지·일정</span></li>
+          <li class="cover-card" data-id="notice" data-desc="최근 공지와 방송 시간, 최근 방송 주제입니다."><img src="images/toc/notice.jpg?v=2" alt="밤 마을의 보관함 건물 앞" width="800" height="500"><span>공지·일정</span></li>
           <li class="cover-card" data-id="stream" data-desc="AI 기사왕이 목소리 명령으로 플레이하는 바이브플레이 방송입니다."><img src="images/toc/stream.jpg?v=2" alt="던전 방에서 싸우는 기사왕" width="800" height="500"><span>방송</span></li>
           <li class="cover-card" data-id="join" data-desc="누구나 신청할 수 있습니다. 카카오톡 오픈채팅방으로 받습니다."><img src="images/toc/join.jpg?v=2" alt="밝은 마을 길에 모인 사람들" width="800" height="500"><span>가입 신청</span></li>
           <li class="cover-card" data-id="board" data-desc="가문원 누구나 글을 남기는 곳입니다. 사냥 모집, 자랑, 질문 모두 좋습니다."><img src="images/toc/board.jpg?v=1" alt="기사단 숙소 앞 알림판" width="800" height="500"><span>게시판</span></li>
@@ -118,7 +118,7 @@
         <p class="hero-lead">달빛 아래 모여 함께 던전을 내려가는 기사들의 가문</p>
         <dl class="hero-meta">
           <div><dt>가주</dt><dd>기사왕 <span class="muted">· Lv.50 기사</span></dd></div>
-          <div><dt>가문원</dt><dd>28명 <span class="muted">/ 30명</span></dd></div>
+          <div><dt>가문원</dt><dd>28명 <span class="muted">/ 30명 (12월 2일 기준)</span></dd></div>
         </dl>
         <a class="btn" href="#join">가입 신청</a>
         </div>
@@ -203,8 +203,12 @@
         <!-- 아래 내용은 notice.json을 읽어서 다시 그린다. 여기 적힌 것은 파일을 못 읽을 때 보이는 예비본이다 -->
         <ul class="notices" id="nt-notices">
           <li>
+            <time datetime="2026-12-07">12.07</time>
+            <span>12월 7일 OpenMMO 업데이트에 달빛 가문이 올린 개선 요청 8가지가 모두 반영되었습니다. 이제 관전 화면에서 땅을 누르면 가주 기사왕에게 갈 곳을 표시해 줄 수 있습니다. 송재경 고문님께 감사드립니다.</span>
+          </li>
+          <li>
             <time datetime="2026-12-02">12.02</time>
-            <span>달빛 가문 홈페이지를 열 준비를 하고 있습니다.</span>
+            <span>달빛 가문 홈페이지를 열었습니다. 가문 소개·명단·공지·방송·가입 신청·게시판을 한곳에서 보세요.</span>
           </li>
           <li>
             <time datetime="2026-12-01">12.01</time>
@@ -224,14 +228,14 @@
           </tbody>
         </table>
 
-        <h3>이번 주 방송 주제</h3>
+        <h3>최근 방송 주제</h3>
         <table class="schedule">
           <tbody id="nt-topics">
-            <tr><td>12.03 목</td><td colspan="2">목소리로만 하는 레벨업 도전</td></tr>
-            <tr><td>12.04 금</td><td colspan="2">AI 기사왕 지휘 일지</td></tr>
-            <tr><td>12.05 토</td><td colspan="2">4티어 해골 지하묘지 도전</td></tr>
-            <tr><td>12.06 일</td><td colspan="2">매크로와 AI 기사왕, 누가 더 잘 잡을까</td></tr>
-            <tr><td>12.07 월</td><td colspan="2">'하는' 게임에서 '지휘하는' 게임으로</td></tr>
+            <tr><td>12.22 화</td><td colspan="2">AI 기사왕 교육방송, 오늘은 내가 직접 보여준다</td></tr>
+            <tr><td>12.20 일</td><td colspan="2">AI 직원, 게임으로 가르친다</td></tr>
+            <tr><td>12.16 수</td><td colspan="2">AI 직원, 게임으로 가르친다</td></tr>
+            <tr><td>12.13 일</td><td colspan="2">AI 기사왕·도적왕 첫 파티, 20층 해골 기사 처치</td></tr>
+            <tr><td>12.12 토</td><td colspan="2">말로만 지휘해서 어디까지 내려갈까? 심층 도전</td></tr>
           </tbody>
         </table>
         <p class="muted small" id="nt-note">방송하는 날은 그 주 사정에 따라 바뀔 수 있습니다. 가문 사냥·보스 일정이 생기면 여기에 함께 적습니다.</p>
@@ -253,7 +257,7 @@
             <button type="button" class="nt-add">+ 줄 더하기</button>
           </div>
           <div class="nt-group" data-key="topics">
-            <h4>이번 주 방송 주제</h4>
+            <h4>최근 방송 주제</h4>
             <div class="nt-rows"></div>
             <button type="button" class="nt-add">+ 줄 더하기</button>
           </div>
@@ -308,7 +312,7 @@
       <div class="wrap">
         <h2>가입 신청</h2>
         <p><strong>가입 조건:</strong> 누구나 신청할 수 있습니다. 레벨과 직업은 상관없습니다.</p>
-        <p><strong>남은 자리:</strong> 2자리 (가문 정원 30명)</p>
+        <p><strong>남은 자리:</strong> 2자리 (가문 정원 30명, 12월 2일 기준). 지금 남은 자리는 오픈채팅방에서 물어봐 주세요.</p>
 
         <h3>신청 방법</h3>
         <ol class="rules">
@@ -414,7 +418,7 @@
             a.setAttribute('aria-current', 'page');
             // 폰의 가로 목차에서 고른 항목이 보이게 옆으로 밀어 준다
             var toc = a.parentNode;
-            toc.scrollLeft = a.offsetLeft - (toc.clientWidth - a.offsetWidth) / 2;
+            toc.scrollLeft = a.offsetLeft - toc.offsetLeft - (toc.clientWidth - a.offsetWidth) / 2;
           }
           else a.removeAttribute('aria-current');
         });
@@ -611,6 +615,8 @@
       function button(cls, text, onClick) {
         var b = el('button', cls, text); b.type = 'button'; b.addEventListener('click', onClick); return b;
       }
+      // 가주가 쓴 글은 계정 이름 대신 "가주 기사왕"으로 보여 준다
+      function who(a) { return a === REPO.split('/')[0] ? '가주 기사왕' : a; }
       function day(iso) {
         var d = new Date(iso); if (isNaN(d)) return '';
         return String(d.getMonth() + 1).padStart(2, '0') + '.' + String(d.getDate()).padStart(2, '0');
@@ -676,7 +682,7 @@
           t.appendChild(document.createTextNode(p.title));
           if (p.comments) t.appendChild(el('span', 'board-item-count', ' [' + p.comments + ']'));
           a.appendChild(t);
-          a.appendChild(el('span', 'board-item-meta', p.author + ' · ' + day(p.date)));
+          a.appendChild(el('span', 'board-item-meta', who(p.author) + ' · ' + day(p.date)));
           li.appendChild(a); ul.appendChild(li);
         });
         box.appendChild(ul);
@@ -690,7 +696,7 @@
         var art = el('article', 'board-post');
         if (p.sub) art.appendChild(el('p', 'board-post-sub', p.sub));
         art.appendChild(el('h3', 'board-post-title', p.title));
-        art.appendChild(el('p', 'board-post-meta muted small', p.author + ' · ' + new Date(p.date).toLocaleString('ko-KR', { dateStyle: 'medium', timeStyle: 'short' })));
+        art.appendChild(el('p', 'board-post-meta muted small', who(p.author) + ' · ' + new Date(p.date).toLocaleString('ko-KR', { dateStyle: 'medium', timeStyle: 'short' })));
         art.appendChild(el('div', 'board-post-body', p.body || '(내용 없음)'));
         box.appendChild(art);
         if (adminKey()) box.appendChild(adminBar(p));

@@ -205,6 +205,7 @@ a { color: var(--accent); }
 .schedule th { font-size: 13px; color: var(--muted); font-weight: 600; }
 .schedule td:first-child, .schedule th:first-child { width: 72px; padding-left: 0; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .schedule td:nth-child(2) { width: 52px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.schedule td[colspan] { width: auto; white-space: normal; } /* 긴 글은 폰에서 줄을 바꾼다 */
 .form-card {
   margin: 20px 0 24px;
   padding: 16px;

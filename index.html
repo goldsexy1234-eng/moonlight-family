@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&display=swap">
   <!-- ?v= 버전: style.css를 고칠 때마다 숫자를 바꿔야 브라우저가 예전 파일을 쓰지 않는다 (GitHub Pages는 10분 동안 기억함) -->
-  <link rel="stylesheet" href="style.css?v=20261225a">
+  <link rel="stylesheet" href="style.css?v=20261226a">
   <script>
     // 인트로: 이 창에서 처음 들어올 때만 보여 준다 (화면이 깜빡이지 않게 먼저 표시해 둔다)
     try { if (!sessionStorage.getItem('introSeen')) document.documentElement.classList.add('show-intro'); } catch (e) {}
@@ -79,6 +79,19 @@
     <!-- 오른쪽 아래: 목차에서 고른 내용 -->
     <main class="panels" id="top">
 
+    <!-- 기사왕 채널 알림 (2026-12-26). 썸네일은 회장님 얼굴이 있어 쓰지 않고 글과 버튼만 둔다 -->
+    <section class="kc" aria-label="기사왕 채널">
+      <div class="kc-text">
+        <h2 class="kc-title">기사왕이 자기 채널을 열었습니다</h2>
+        <p>기사왕은 AI로 만든 인물입니다. 무엇을 올리고 무슨 말을 할지 기사왕이 직접 정합니다. 바이브플레이 실시간 방송은 지금처럼 본 채널에서 합니다.</p>
+      </div>
+      <div class="kc-links">
+        <a class="btn" href="https://www.youtube.com/@aiknightking" target="_blank" rel="noopener">기사왕 채널</a>
+        <a class="btn btn-line" href="https://youtu.be/-nDVV9dTfZg" target="_blank" rel="noopener">소개 영상</a>
+        <a class="btn btn-line" href="https://youtube.com/shorts/t1lHUwWRLA4" target="_blank" rel="noopener">첫 쇼츠</a>
+      </div>
+    </section>
+
     <!-- 넘겨 보는 목차 (그림: 방송 녹화본의 게임 장면, images/toc/) -->
     <section class="cover" aria-label="목차 넘겨 보기">
       <div class="cover-head">
@@ -122,6 +135,14 @@
         </dl>
         <a class="btn" href="#join">가입 신청</a>
         </div>
+      </div>
+      <div class="wrap">
+        <h2 class="ch-title">우리 채널</h2>
+        <ul class="channels">
+          <li><a href="https://www.youtube.com/@%ED%99%80%EB%A1%9C%EC%A3%BD%EC%96%B4%EA%B0%80%EB%8A%94%EB%82%A8%EC%9E%90" target="_blank" rel="noopener"><strong>홀로 죽어가는 남자</strong><span>본 채널. 바이브플레이 실시간 방송</span></a></li>
+          <li><a href="https://www.youtube.com/@factoryworkervsworld" target="_blank" rel="noopener"><strong>홀로 죽어가는 남자 VS 세계</strong><span>세계 유명인과 붙는 대결 쇼츠</span></a></li>
+          <li><a href="https://www.youtube.com/@aiknightking" target="_blank" rel="noopener"><strong>AI 기사왕</strong><span>올릴 것과 말을 기사왕이 직접 정함</span></a></li>
+        </ul>
       </div>
     </section>
 

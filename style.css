@@ -898,6 +898,24 @@ textarea.board-input { resize: vertical; line-height: 1.6; }
   .cover-arrow { width: 52px; height: 52px; margin-top: -26px; }
 }
 
+/* 기사왕 채널 알림 띠와 우리 채널 줄 (2026-12-26) */
+.kc { padding: 16px 20px; border-bottom: 1px solid var(--line); background: #f1e8d3; }
+.kc-title { font-size: 18px; color: var(--accent); }
+.kc p { margin: 4px 0 12px; font-size: 14px; color: var(--muted); }
+.kc-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.kc .btn { flex: 1 1 auto; padding: 7px 14px; font-size: 14px; text-align: center; white-space: nowrap; }
+.ch-title { margin: 32px 0 12px; font-size: 18px; color: var(--accent); }
+.channels { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.channels a { display: block; height: 100%; padding: 12px 14px; border: 1px solid var(--line); background: var(--bg); text-decoration: none; }
+.channels a:hover { border-color: var(--gold); }
+.channels strong { display: block; font-family: var(--heading-font); }
+.channels span { font-size: 13px; color: var(--muted); }
+@media (min-width: 900px) {
+  .kc { padding: 14px 32px; }
+  .kc .btn { flex: none; }
+  .channels { grid-template-columns: repeat(3, 1fr); }
+}
+
 /* 아주 넓은 화면 (2026-12-03): 목차 | 가운데 내용 | 오른쪽 세로 영상 칸.
    세로 쇼츠가 세로 칸을 꽉 채워 크게 나온다. 영상 아래에 최신 영상 목록 */
 @media (min-width: 1200px) {

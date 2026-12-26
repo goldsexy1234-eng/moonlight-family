@@ -44,6 +44,7 @@
     <nav class="toc" aria-label="목차">
       <a href="index.html#home">홈</a>
       <a href="vibeplay.html">바이브플레이란?</a>
+      <a href="duel.html" aria-current="page">대결 기록</a>
       <a href="index.html#about">가문 소개</a>
       <a href="index.html#members">가문원 명단</a>
       <a href="index.html#notice">공지·일정</a>
@@ -146,5 +147,9 @@
 
   </div>
 
+  <script>
+    // 폰의 가로 목차에서 지금 쪽이 보이게 옆으로 밀어 준다
+    (function () { var t = document.querySelector('.toc'), a = t.querySelector('[aria-current]'); t.scrollLeft = a.offsetLeft - t.offsetLeft - (t.clientWidth - a.offsetWidth) / 2; })();
+  </script>
 </body>
 </html>

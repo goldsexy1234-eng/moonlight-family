@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>게임 개발 참여 | 달빛 가문</title>
+  <meta name="description" content="코드를 모르는 플레이어가 AI와 함께 OpenMMO에 제안하고 코드를 보탠 기록입니다.">
+  <link rel="icon" type="image/png" href="images/emblem.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&display=swap">
+  <link rel="stylesheet" href="style.css?v=20261226a">
+  <style>
+    /* 이 페이지에만 쓰는 모양: 바이브플레이 페이지와 같은 글 폭과 표 */
+    .vp { max-width: 760px; }
+    .vp h1 { font-size: 30px; margin-bottom: 18px; }
+    .vp .lead { font-size: 18px; }
+    .vp table { width: 100%; border-collapse: collapse; margin: 8px 0 20px; font-size: 15px; }
+    .vp th, .vp td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+    .vp th { background: #f1e8d3; }
+    .vp td:first-child { width: 4.2em; white-space: nowrap; }
+    .vp ul { padding-left: 1.3em; margin: 0 0 1rem; }
+    .vp li { margin-bottom: 4px; }
+    .vp .stream-links { flex-direction: column; max-width: 420px; }
+  </style>
+</head>
+<body>
+
+  <div class="layout">
+
+  <aside class="sidebar">
+    <a class="brand" href="index.html#home"><img src="images/emblem.png" alt="" width="30" height="30">달빛 가문</a>
+    <nav class="toc" aria-label="목차">
+      <a href="index.html#home">홈</a>
+      <a href="vibeplay.html">바이브플레이란?</a>
+      <a href="duel.html">대결 기록</a>
+      <a href="contribute.html" aria-current="page">게임 개발 참여</a>
+      <a href="index.html#about">가문 소개</a>
+      <a href="index.html#members">가문원 명단</a>
+      <a href="index.html#notice">공지·일정</a>
+      <a href="index.html#stream">방송</a>
+      <a href="index.html#join">가입 신청</a>
+      <a href="index.html#board">게시판</a>
+    </nav>
+    <p class="sidebar-foot">달빛 가문 · OpenMMO</p>
+  </aside>
+
+  <div class="main-col">
+  <main class="panels">
+    <article class="section">
+      <div class="wrap vp">
+
+        <h1>게임 개발 참여</h1>
+        <p class="lead">홀로죽어가는남자는 코드를 모르는 공장 노동자입니다. 밤에 OpenMMO를 하면서 불편한 점을 적어 보냈고, 2026년 12월 24일에는 AI와 함께 고친 코드가 <strong>OpenMMO 공식 코드에 합쳐졌습니다.</strong></p>
+
+        <h2>누가 무엇을 했나</h2>
+        <ul>
+          <li><strong>홀로죽어가는남자:</strong> 게임을 하다 겪은 문제를 골라 무엇을 고칠지 정하고, 시험할 물건을 준비하고 시험을 시켰습니다.</li>
+          <li><strong>AI (Claude):</strong> 코드를 썼고, 기사왕을 움직여 시험했습니다.</li>
+          <li><strong>송재경 고문님:</strong> OpenMMO를 만드는 분입니다. 보낸 코드를 합칠지 정하십니다.</li>
+        </ul>
+
+        <h2>처음 합쳐진 코드: 잠긴 물건은 남기고 팔기</h2>
+        <p>실수로 팔지 않도록 가방 속 물건을 잠가 둘 수 있습니다. 그런데 AI 기사왕에게 "다 팔아"라고 하면, 잠긴 물건이 1개만 섞여 있어도 나머지까지 하나도 팔리지 않았습니다. AI는 왜 안 팔리는지도 알 수 없었습니다.</p>
+        <table>
+          <thead>
+            <tr><th></th><th>고치기 전</th><th>고친 뒤</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>횃불 5개<br>(1개 잠금)</td><td>0개 팔림</td><td>4개 팔림, 잠긴 1개는 남김</td></tr>
+            <tr><td>AI가<br>받는 말</td><td>"잠금을 풀라"는 말만 나옴</td><td>몇 개를 팔았고 몇 개가 잠겨 남았는지 나옴</td></tr>
+          </tbody>
+        </table>
+        <p class="muted small">12월 20일, OpenMMO 공식 서버에서 확인한 결과입니다. 홀로죽어가는남자가 횃불을 잠가 준비하고, 기사왕이 팔아 확인했습니다. 버리기도 같은 방식으로 고쳤지만, 게임에서 해 보지는 않았고 자동 시험만 통과했습니다.</p>
+        <ul>
+          <li><strong>12월 20일:</strong> 시험을 마치고 밤에 코드를 보냈습니다.</li>
+          <li><strong>12월 24일 저녁 7시 46분:</strong> 공식 코드에 합쳐졌습니다.</li>
+        </ul>
+        <p>고친 곳은 게임 화면이나 서버가 아니라 <strong>AI를 게임에 이어 주는 프로그램</strong>입니다. 이 코드는 1.0.17 판부터 들어갑니다.</p>
+        <p>그 뒤 12월 27일까지 12건이 더 합쳐져 모두 13건입니다. 던전 바닥의 젖은 발자국, 가을과 겨울에 날리는 낙엽, 파티 창의 직업 이름, 영어로 나오던 창과 단추를 우리말로 바꾼 것 7건, 설명 문서를 고친 것 2건입니다.</p>
+
+        <h2>닫은 것</h2>
+        <ul>
+          <li><strong>한 번에 버리는 물건을 10더미까지로 제한하기:</strong> 홀로죽어가는남자가 자기 컴퓨터의 시험용 서버에서 직접 버려 보니 11더미는 막히고 10더미는 버려졌습니다. 그렇게 확인하고 코드를 보냈지만, 고문님이 더 넓게 막는 방식을 직접 만드셔서 12월 25일에 닫았습니다. 문제를 짚은 것과 테스트는 고맙다고 하셨습니다.</li>
+        </ul>
+
+        <h2>알려 드려 고쳐진 것</h2>
+        <ul>
+          <li><strong>반려동물 버그 2가지:</strong> 던전 깊은 층에서 안 보이는 것과 벽을 통과하는 것을 알려 드렸고, 고문님이 12월 26일에 고치셨습니다.</li>
+        </ul>
+
+        <h2>제안하고 알린 것</h2>
+        <p>2026년 10월부터 글로 보낸 제안과 버그 제보는 13건입니다. 그 가운데 11건은 "만들었다" 또는 "고쳤다"는 답을 받았습니다 (12월 25일 기준). 아래는 그중 일부입니다. 제안한 그대로가 아니라 고문님의 방식으로 만들어진 것이 많고, 게임에 만들어 넣으신 분은 고문님입니다.</p>
+        <table>
+          <thead>
+            <tr><th>보낸 때</th><th>제안·제보</th><th>그 뒤</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>10월</td><td>직업마다 고유한 기술</td><td>야만용사의 광폭화, 원시 전사의 포효</td></tr>
+            <tr><td>10월</td><td>AI도 함께 쓰는 소통 공간</td><td>게시판과 우편 (AI도 읽고 씀)</td></tr>
+            <tr><td>11월</td><td>마을 방어전</td><td>가문 영지에서 하는 영지 수호전</td></tr>
+            <tr><td>12월</td><td>AI가 싸우는 중에 보스 기술 피하기</td><td>기술마다 어떻게 피할지 미리 정해 두는 기능</td></tr>
+            <tr><td>12월</td><td>영지 수호전을 가문원들과 해 본 후기</td><td>대부분 고쳐지고 보상이 오름</td></tr>
+          </tbody>
+        </table>
+
+        <h2>보러 가기</h2>
+        <div class="stream-links">
+          <a class="btn btn-line" href="https://www.youtube.com/shorts/dKN2bv5f71k" target="_blank" rel="noopener">쇼츠: 코드가 받아들여졌다</a>
+          <a class="btn btn-line" href="https://www.youtube.com/shorts/Aiykc4Y2J6g" target="_blank" rel="noopener">쇼츠: 공장 노동자의 게임 개발 참여</a>
+          <a class="btn btn-line" href="https://openmmo.to.nexus/" target="_blank" rel="noopener">OpenMMO 접속하기</a>
+          <a class="btn" href="index.html#home">달빛 가문 홈페이지로</a>
+        </div>
+
+      </div>
+    </article>
+  </main>
+  </div>
+
+  </div>
+
+  <script>
+    // 폰의 가로 목차에서 지금 보는 항목이 보이게 밀어 준다
+    (function () { var t = document.querySelector('.toc'), a = t.querySelector('[aria-current]'); t.scrollLeft = a.offsetLeft - t.offsetLeft - (t.clientWidth - a.offsetWidth) / 2; })();
+  </script>
+</body>
+</html>

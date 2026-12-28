@@ -327,7 +327,7 @@ a { color: var(--accent); }
   .section { padding: 72px 0; }
   .section h2 { font-size: 28px; }
   .cards { grid-template-columns: repeat(4, 1fr); gap: 10px; }
-  .stream-links { flex-direction: row; }
+  .stream-links { flex-direction: row; flex-wrap: wrap; }
   .shorts { max-width: 560px; gap: 16px; }
   #join .btn { width: auto; }
   #about .wrap, #join .wrap { max-width: 760px; }
@@ -875,7 +875,7 @@ textarea.board-input { resize: vertical; line-height: 1.6; }
     font-size: 15px;
   }
   .playlist { flex-direction: column; flex: 1; min-height: 0; overflow-y: auto; }
-  .pl-item { width: 100%; }
+  .pl-item { width: 100%; white-space: normal; text-align: left; }
   .panels {
     flex: 1;
     margin-top: 0;
